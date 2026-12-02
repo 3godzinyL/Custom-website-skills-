@@ -1,7 +1,11 @@
 # Design by site type
 
+> Shops: the details of product page, cart and checkout are in `shop-ux.md`. Apps and dashboards: `app-ui.md`.
+
 What the design must emphasize for each kind of site. Use it to choose directions for
-the demos and to judge them. "Motion" = how much animation fits (low / medium / high).
+the demos and to judge them. The four demo directions come from the eight style families:
+`style-playbooks.md` §1 maps each type below to the best-fit family, a bolder one and a contrast one;
+`design-principles-2026.md` holds the rules, `site-patterns.md` the section patterns. "Motion" = how much animation fits (low / medium / high).
 
 | Type | Design must emphasize | Hero pattern | Key components | Imagery | Type & colour tendency | Motion | Mobile specifics | Pitfalls |
 |---|---|---|---|---|---|---|---|---|
