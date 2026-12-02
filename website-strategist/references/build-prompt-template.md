@@ -142,7 +142,8 @@ uprawnienia, przypadki brzegowe.
 | Encja | Pola (typ) | Relacje | Kto edytuje |
 |---|---|---|---|
 
-## 10. Integracje
+## 10. Integracje i sprzedaż
+<jeśli strona sprzedaje: wklej blok „Decyzja o sprzedaży” i „Połączenie strony ze sklepem” z `shop-platforms.md` §10 i `shop-connect-site.md` §13 — model, platforma, architektura, płatności, dostawa, faktury/KSeF, mapa integracji, zgody i analityka, plan testu okablowania>
 <usługa → cel → dane → klucze w env, nigdy we froncie>
 
 ## 11. Treści i placeholdery

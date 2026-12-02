@@ -87,6 +87,9 @@ the audience.
 | GPSR product data | Obowiązkowe | physical products in the EU |
 | AI transparency (EU AI Act Art. 50) | Rosnące | disclose chatbots and AI-generated content; check current application dates, parts were proposed for delay |
 | Real faces, company data, guarantees | Sprawdzone | trust for local and high-ticket purchases |
+| KSeF e-invoicing (Poland) | Obowiązkowe, terminy zależą od firmy | structured invoices in KSeF: from 1 Feb 2026 for the largest taxpayers, from 1 Apr 2026 for most others, small firms with monthly invoiced sales under the legal threshold from 1 Jan 2027; receiving invoices through KSeF applies to all from Feb 2026. Verify the owner's category on the official KSeF pages (ksef.podatki.gov.pl) |
+| EU withdrawal function ("withdraw here" button), Directive (EU) 2023/2673 | Sprzeczne, zweryfikuj | EU rule applies from 19 Jun 2026; the Polish implementing bill was reported withdrawn/suspended in mid-2026. Treat as: implement a visible, easy withdrawal path (cheap, good practice), confirm the legal status with a lawyer and official sources, date the check |
+| Crypto and high-risk financial promotion | Regulowane | MiCA, advertising and risk-warning rules, KNF/ESMA warnings; never promise returns; label live vs backtested results |
 
 ## 7. Content
 | Trend | Status | Notes |

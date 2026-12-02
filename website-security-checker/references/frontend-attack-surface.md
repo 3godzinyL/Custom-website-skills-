@@ -89,6 +89,13 @@ item below ask: **does the server still enforce it?**
 - Coupon or gift-card guessing through the UI.
 - Unlimited free trials with e-mail aliases (`name+1@gmail.com`, dots in Gmail).
 
+## 8b. Money and permissions: go to the logic lab
+
+Everything above shows *whether* the server enforces a rule. For anything that handles
+money, quantities, discounts, plans or limits, continue in `logic-lab.md`: the invariant
+sheet, the value zoo (negative, fractional, overflow, injected fields, duplicate keys),
+the C/D/P/S/A/O/T attack families, and `scripts/logic-probe.mjs` to automate them.
+
 ## 9. Quick test script for the console
 
 Paste in the browser console on the target site (own session) to list client-side

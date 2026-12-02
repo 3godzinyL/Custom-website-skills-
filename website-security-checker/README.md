@@ -43,6 +43,7 @@ poprawkami.
 | **1c. Szybki triaż** | 20 najczęstszych wpadek, bezpieczne testy, 15–30 minut; krytyczne trafiają do Ciebie od razu |
 | **2. Wszystkie połączenia** | katalog **każdego** endpointu, Server Action, WebSocketu, webhooka, crona i usługi zewnętrznej. Macierz testów: logowanie, role, IDOR, metody, walidacja, injection, zniekształcone dane, wycieki, CORS, CSRF, limity, cache, błędy |
 | **3. Front oczami atakującego** | ukryte pola, wyłączone przyciski, flagi w `localStorage`, bezpośrednie wywołania API, pomijanie kroków, zdarzenia, które powinien tworzyć serwer, sekrety w bundlu, XSS, formularze wysłane przed załadowaniem JS |
+| **3b. Laboratorium logiki** | czy da się **oszukać sklep lub stronę**: koszyk z `-10` sztuk, kupon 150 %, cena zmieniona w DevTools, koszyk zmieniony po rozpoczęciu płatności, jeden kod użyty 10 razy naraz, trial co tydzień, dostęp po zwrocie. Arkusz niezmienników M1–M17, „zoo wartości” i skrypt `logic-probe.mjs` |
 | **4. Sugerowane ataki** | model zagrożeń i konkretne scenariusze dla tej strony, każdy przetestowany |
 | **5. Bezpieczeństwo kodu** | dane od źródła do miejsca użycia, middleware na każdej trasie, sekrety i to, co jest w repo, zależności, znane CVE frameworków (np. Next.js 2025) |
 | **6. Pełny przegląd kodu** | błędy logiczne i zwykłe: stany, wyścigi, pieniądze, VAT, strefy czasowe, parsowanie wartości logicznych, paginacja, cache, polskie znaki |
@@ -58,6 +59,7 @@ poprawkami.
 |---|---|
 | `passive-scan.mjs <url>` | pasywny skan na żywo: HTTPS, nagłówki, ciasteczka, CORS, odsłonięte pliki (`.env`, `.git`, kopie, bazy SQLite, `sftp.json`, `.npmrc`, listing katalogów), source mapy, technologia, sekrety w JS (m.in. Stripe, Supabase `sb_secret_`, klucze AI, webhooki Discord/Slack), formularze z hasłem bez POST. Na `localhost` nie zgłasza fałszywie braku HTTPS |
 | `map-routes.mjs <folder>` | trasy backendu z **pełnymi prefiksami montowania** (`app.use('/api/admin', auth, adminRoutes(deps))`, routery z funkcji, kilka routerów w pliku, zagnieżdżenia, Hono, Fastify) i wywołania z frontu (fetch, axios, wrappery `api.post('/x')` i `api('POST', '/x')`, formularze także w szablonach JS). Pokazuje wywołania bez tras, trasy bez wywołań, trasy bez autoryzacji i formularze z hasłem bez `method="post"` |
+| `logic-probe.mjs` | sonda logiki biznesowej jednego endpointu: wysyła zapytanie bazowe, potem wartości ujemne, zero, ułamki, przepełnienia, `"1abc"`, `NaN`, tablice i obiekty w każde pole; **dokłada pola, których UI nie wysyła** (`price`, `total`, `discount`, `isAdmin`, `paid`, `plan`…, także jako zduplikowane klucze JSON); dodaje pozycje koszyka z ilością ujemną; zmienia typ treści (JSON → formularz); odpala równoległy wyścig na kodzie jednorazowym. Oceną jest **suma w odpowiedzi**. `--demo` uruchamia samotest na wbudowanym sklepie: podatnym i zabezpieczonym; `--init` drukuje szablon; `--dry-run` pokazuje plan. Domyślnie tylko localhost i sieć prywatna |
 | `endpoint-matrix.mjs` | te same zapytania GET jako gość, użytkownik A, B i admin. Wykrywa IDOR, panel admina dla zwykłych kont, wrażliwe pola, odbijany CORS (także `Origin: null`), brak `no-store`. **Nigdy nie wysyła ciasteczek na inny host**, pomija GET-y, które coś zmieniają (wylogowanie, wypis, cron, płatność), obsługuje 429 |
 
 Skrypty przetestowano na serwerze z celowo podłożonymi dziurami: wykryły każdą, ani
@@ -65,6 +67,39 @@ razu nie wywołały `/api/logout` i nie wysłały niczego na obcy host. `map-rou
 sprawdzono na obu projektach z testu porównawczego (w projekcie Express rozpoznał
 6 z 6 routerów i 0 fałszywych „wywołań bez trasy”; wersja 1 rozpoznawała 0 routerów
 i zgłaszała 3 fałszywe) oraz na projekcie z ponad 13 tys. plików.
+
+## Laboratorium logiki sklepu i strony (wersja 3)
+
+Zwykły audyt pyta „czy ktoś się włamie?”. Ta faza pyta o to, co kosztuje sklepy
+prawdziwe pieniądze: **„czy klient może po prostu namówić sklep na wynik, którego sklep nie
+chciał dać?”**. Nie trzeba żadnych exploitów — wystarczy zwykłe żądanie z nietypową
+wartością albo w nietypowej kolejności.
+
+- **Najpierw niezmienniki.** Zamiast listy payloadów: zdania, które muszą być prawdziwe po
+  każdym żądaniu („suma zamówienia = Σ cena z bazy × ilość − należny rabat + wysyłka, i nigdy
+  nie jest ujemna”). Każdy test próbuje taki niezmiennik złamać. 17 standardowych (M1–M17):
+  cena z bazy, ilość całkowita w granicach, kwota w groszach, suma ≥ 0, rabat ≤ podstawa,
+  kody jednorazowe atomowo, kwota płatności = suma w chwili płatności, „opłacone” tylko
+  z podpisanego webhooka, magazyn ≥ 0, zwrot ≤ zapłacone, plan i rola po stronie serwera…
+- **Zoo wartości** do każdego pola liczbowego, id, kodu i flagi: `-1`, `0`, `0.5`,
+  `2147483648`, `1e21`, `"1abc"`, `"0x10"`, `NaN`, `[1]`, `{"$gt":0}`, cyfry pełnoszerokie,
+  wielkość liter i spacje w kodach rabatowych.
+- **Pola wstrzykiwane** (mass assignment) i **zduplikowane klucze**: `{"price":100,"price":0}`.
+- **Rodziny ataków** z tabelami „oczekiwane / trafienie, jeśli”: C koszyk (m.in. ujemna
+  pozycja kasująca dodatnią), D rabaty i kupony (kod >100 %, łączenie, wyścig, aliasy
+  e-mail), P płatność (zmiana koszyka **po** rozpoczęciu płatności, pomijanie kroków,
+  podmiana waluty/VAT), S magazyn (wyścig o ostatnią sztukę, wykupienie koszyków),
+  A konta/plany/triale, O cykl życia i zwroty, T czas, separator dziesiętny, zaokrąglenia.
+- **Front krok po kroku**: usunięcie `min`/`disabled` z pola ilości, edycja koszyka
+  w `localStorage`, „Copy as fetch” i zmiana żądania, ukryte pola, dodatkowe `<option>`,
+  dwie karty, podwójny klik. Plus skrypt do konsoli listujący wszystko, co niesie cenę
+  albo uprawnienie.
+- **Wzorce napraw**, które zamykają całe klasy: jedna funkcja wyceny na serwerze,
+  ścisły schemat wejścia, ograniczenia `CHECK` w bazie, zamrożenie zamówienia przy
+  płatności, tabela stanów, atomowe wykorzystanie kodów, klucze idempotentności, testy
+  w CI z tymi samymi wartościami.
+- W raporcie osobny dział **„Weryfikacja logiki sklepu i strony”**: arkusz niezmienników
+  z wynikiem w każdym wierszu i liczba przypadków w każdej rodzinie.
 
 ## Co zmieniło się w wersji 2 (po teście porównawczym)
 
@@ -109,6 +144,7 @@ aplikacji uruchamia z osobnym katalogiem danych i portem, a po testach ją zatrz
 - „Sprawdź, czy płatności BLIK i darmowy trial działają dobrze i czy da się je oszukać”
 - „Znajdź błędy logiczne i rozbieżności między frontem a backendem”
 - „Przetestuj wszystkie endpointy API na dostęp do cudzych danych, mam dwa konta testowe”
+- „Czy da się oszukać mój sklep? Wstaw -10 sztuk do koszyka, kupon 150 %, zmień cenę w DevTools”
 
 ## Struktura
 
@@ -120,6 +156,7 @@ website-security-checker/
 │   ├── fast-triage.md              # 20 wpadek, które kładą szybko budowane strony
 │   ├── connections.md              # katalog połączeń + macierz testów
 │   ├── frontend-attack-surface.md  # co może zrobić odwiedzający w przeglądarce
+│   ├── logic-lab.md                # niezmienniki M1–M17, zoo wartości, rodziny ataków C/D/P/S/A/O/T
 │   ├── attack-scenarios.md         # model zagrożeń i biblioteka scenariuszy
 │   ├── checks.md                   # katalog testów (OWASP Top 10:2025) + produkcja, frameworki, nadużycia
 │   ├── code-review.md              # bezpieczeństwo kodu + błędy logiczne
@@ -131,5 +168,6 @@ website-security-checker/
 └── scripts/
     ├── passive-scan.mjs
     ├── map-routes.mjs
-    └── endpoint-matrix.mjs
+    ├── endpoint-matrix.mjs
+    └── logic-probe.mjs            # sonda logiki jednego endpointu (+ --demo)
 ```

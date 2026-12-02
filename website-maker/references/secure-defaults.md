@@ -85,6 +85,31 @@ They complement, not replace, the security audit before launch.
   expiry and on refund.
 - Discount codes ≥ 6 characters; generated single-use codes random and ≥ 10 characters.
 - Refunds and cancellations update access and code usage.
+- **One pricing function on the server** (`priceOrder(items, codes, address, user)` →
+  lines, subtotal, discount, shipping, tax, total in **integer minor units**). Cart,
+  checkout, payment session, order and invoice all call it. The client sends only
+  `[{ id, qty }]`, a code, a country and a shipping-method key — never a price, total, tax,
+  discount or currency. Unknown fields are stripped or rejected, never merged into a model.
+- **Quantities are integers within bounds** (`1 ≤ qty ≤ min(stock, per-order max)`, packs of N
+  where relevant): reject `-1`, `0`, `0.5`, `"1abc"`, `NaN`, arrays, objects and numbers beyond
+  safe integers with a 4xx; never `parseInt` user text. Every cart line is validated, a negative
+  line can never offset a positive one, and duplicate lines are merged then re-validated.
+- **Discounts are capped**: percentage in `[0, 100]`, fixed amount ≤ the base it applies to,
+  stacking rules enforced, total never below 0 (or the provider minimum); codes normalised
+  (case, whitespace, Unicode) before lookup and redemption.
+- **Freeze at payment**: when the payment session is created, snapshot lines and total into the
+  order, make the cart read-only (or void the session on any edit), and compare amount,
+  currency and order id with the snapshot on the webhook. Changing the cart after payment
+  started must never change what is shipped.
+- **Database as the second wall**: `CHECK (qty > 0)`, `CHECK (total_cents >= 0)`,
+  `CHECK (discount_cents <= subtotal_cents)`, `UNIQUE (coupon_id, user_id)`, `stock >= 0`;
+  decrement stock with `UPDATE … SET stock = stock - :q WHERE id = :id AND stock >= :q` and check
+  the affected-row count.
+- **State machines** for orders, payments, subscriptions and refunds: a transition table
+  enforced in one function; refunds ≤ paid − already refunded; entitlements follow the state in
+  both directions (refund → access revoked, points reversed).
+- **Time, plan and role come from the database**, never from a cookie, a JWT claim the client can
+  refresh or a request field; server clock decides sale periods, trials and expiry.
 
 ## 7. Abuse of legitimate features
 
@@ -147,3 +172,8 @@ Run these yourself, record the results in `SITE-PLAN.md`, then recommend the ful
 8. `git ls-files` → no `.env`, `data/`, databases, logs or credential files.
 9. `npm audit --omit=dev` → no high/critical.
 10. Passive scan on the local server → no exposed files, headers in place.
+11. Shops and anything with money: `node <website-security-checker>/scripts/logic-probe.mjs` on the
+    add-to-cart and checkout calls (local data, sandbox keys) → no CRITICAL/HIGH leads; the
+    "pay, then edit the cart" and "redeem the same code ten times at once" cases fail safely.
+12. Edit the quantity input in DevTools (`-5`, `0.5`, `99999`) and the cart in `localStorage` → the
+    order total and charge come from the server, never from the page.

@@ -5,6 +5,7 @@ Each option includes everything from the previous one plus the foundation
 "Strona z zapleczem", "Sklep z panelem", "Pełna platforma").
 
 ## Contents
+0. The 1–4 scale (how the options are shown)
 1. Option 1 — Front
 2. Option 2 — Front + backend
 3. Option 3 — Admin panel + payments
@@ -12,6 +13,54 @@ Each option includes everything from the previous one plus the foundation
 5. Default stacks
 6. Worked example: local service (mycie kostki brukowej)
 7. Worked example: small online shop (kawa speciality)
+
+## 0. The 1–4 scale (how the options are shown)
+
+The user must **see** how advanced the site will be and how ready it is to run the business, not read four long
+descriptions. Always show the scale first (in the chat as the block below, and as `OPTIONS-SCALE.html` from
+`assets/options-scale.html` when it helps), then the option details.
+
+**Two meters per option, 1–4:**
+- **Zaawansowanie** — how much technology and features: 1 front · 2 + backend · 3 + panel and payments · 4 + everything a leader has.
+- **Gotowość biznesowa** — how much of the business the site runs without you:
+  1 = *ludzie dzwonią* (a showcase; visitors phone you) ·
+  2 = *zbiera zgłoszenia* (enquiries, quotes and bookings land in a database and your e-mail) ·
+  3 = *przyjmuje pieniądze* (payments, orders, invoices, an admin panel) ·
+  4 = *obsługuje klienta od A do Z* (accounts, automations, integrations, monitoring).
+
+**Capability matrix** (6–8 rows adapted to this business; ○ brak · ◐ podstawowo · ● w pełni):
+Wygląd i animacje · Edycja treści bez kodu · Zgłoszenia zapisywane w bazie · Płatności i zamówienia · Panel administratora
+i role · Konta klientów · Integracje i automatyzacje · Analityka i optymalizacja.
+
+**Chat block** (copy this shape, fill it for the business, keep it narrow enough for a terminal):
+
+```text
+SKALA OPCJI                1 Front   2 Zaplecze   3 Panel+płatności   4 Platforma
+Zaawansowanie              ▰▱▱▱      ▰▰▱▱         ▰▰▰▱                ▰▰▰▰
+Gotowość biznesowa         ▰▱▱▱      ▰▰▱▱         ▰▰▰▱                ▰▰▰▰
+  (ludzie dzwonią → zbiera zgłoszenia → przyjmuje pieniądze → obsługuje klienta od A do Z)
+Wygląd i animacje          ●         ●            ●                   ●
+Edycja treści bez kodu     ○         ●            ●                   ●
+Zgłoszenia w bazie         ◐         ●            ●                   ●
+Płatności i zamówienia     ○         ○            ●                   ●
+Panel i role               ○         ◐            ●                   ●
+Integracje, automatyzacje  ○         ◐            ◐                   ●
+Skala pracy                S         M            L                   XL
+Rekomendacja               ·         ★            ·                   ·
+```
+
+Skala pracy: **S** a few days · **M** 1–3 weeks · **L** 3–6 weeks · **XL** 2+ months (state it as a range and as an estimate,
+not a quote). The ★ goes on the option you recommend, with a two-line reason tied to the business and the brief. Also say
+**what moves the project to the next step** ("jeśli zaczniecie sprzedawać online, przechodzimy do 3").
+
+**AI wybiera.** If the user asks the AI to choose (or says "dalej" without a number), take the ★ option and the ★ extras,
+state the choice in three lines (option, extras, why), and continue to Part B. This is the only choice the maker makes for
+the user without a number, and it is always visible and reversible ("możemy przejść wyżej w każdej chwili").
+Otherwise stop and wait: the owner picks 1–4.
+
+**How to choose the ★ option:** the smallest option that delivers the main conversion of the business now (a shop that must
+take payments is at least 3; a local service that lives on phone calls is 1 or 2); pre-filled from the SITE-BRIEF
+recommendation when there is one; never the largest by default.
 
 ## 1. Option 1 — Front
 

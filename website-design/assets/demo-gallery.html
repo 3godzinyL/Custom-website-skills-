@@ -5,40 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dema wyglądu — porównanie</title>
 <style>
-  /* Comparison page for website-design demos. Fill the DEMOS array below. */
+  /* Comparison page for website-design demos: 4 demos x 3 colour+font sets.
+     Filled by `node scripts/demo-kit.mjs gallery <dir> --site "<name>"` (the block between the DATA markers). */
   :root {
-    --bg: #f4f2ee; --surface: #ffffff; --text: #1d1f22; --muted: #555a61; --border: #dcd7ce;
-    --accent: #1d1f22; --focus: #1a5fb4; --radius: 12px;
+    --bg: #f4f2ee; --surface: #ffffff; --text: #1d1f22; --muted: #50555c; --border: #d6d1c7;
+    --accent: #1d1f22; --on-accent: #f4f2ee; --focus: #1a5fb4; --radius: 12px; --note: #fff4d6; --note-text: #4a3a00;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #17181a; --surface: #202225; --text: #ecebe8; --muted: #a9a7a2; --border: #34363a; --accent: #ecebe8; --focus: #7aa2ff; color-scheme: dark; }
+    :root { --bg: #17181a; --surface: #202225; --text: #ecebe8; --muted: #aaa8a3; --border: #34363a; --accent: #ecebe8; --on-accent: #17181a; --focus: #7aa2ff; --note: #3a3016; --note-text: #f1dfa6; color-scheme: dark; }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding-bottom: 5.5rem; }
   header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
-  .bar { max-width: 1600px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  .bar { max-width: 1700px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
   h1 { font-size: 1.15rem; margin: 0; font-weight: 650; }
   .hint { color: var(--muted); font-size: .9rem; margin: 2px 0 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .group { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); }
   .toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; background: var(--surface); }
-  .toggle button { border: 0; background: transparent; color: var(--text); font: inherit; font-size: .9rem; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
-  .toggle button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+  .toggle button { border: 0; background: transparent; color: var(--text); font: inherit; font-size: .9rem; padding: 6px 14px; border-radius: 999px; cursor: pointer; min-height: 34px; }
+  .toggle button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
   button:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  main { max-width: 1600px; margin: 0 auto; padding: 20px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min, 520px)), 1fr)); }
-  main[data-mode="mobile"] { --card-min: 300px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-  .meta { padding: 14px 16px 12px; display: grid; gap: 6px; }
+  .note { max-width: 1700px; margin: 14px auto 0; padding: 0 20px; }
+  .note p { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--note); color: var(--note-text); font-size: .92rem; }
+  main { max-width: 1700px; margin: 0 auto; padding: 18px 20px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min, 640px)), 1fr)); }
+  main[data-mode="mobile"] { --card-min: 330px; }
+  .card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .card[data-picked="true"] { border-color: var(--accent); }
+  .meta { padding: 14px 16px 12px; display: grid; gap: 7px; }
   .meta h2 { margin: 0; font-size: 1.05rem; }
+  .role { font-size: .78rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .meta p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .facts { font-size: .85rem; color: var(--muted); }
+  .facts b { color: var(--text); font-weight: 600; }
+  .sets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sets button { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 10px; padding: 6px 10px; font: inherit; font-size: .85rem; cursor: pointer; text-align: left; min-height: 40px; }
+  .sets button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .sets b { margin-right: 6px; }
   .row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: .85rem; color: var(--muted); }
   .swatches { display: inline-flex; gap: 4px; }
-  .swatches span { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgb(0 0 0 / .12); }
-  .open { margin-left: auto; color: var(--text); font-size: .9rem; font-weight: 600; }
+  .swatches span { width: 20px; height: 20px; border-radius: 4px; border: 1px solid rgb(0 0 0 / .15); }
+  .actions { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; }
+  .open { color: var(--text); font-size: .9rem; font-weight: 600; }
+  .pick { border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; min-height: 38px; }
   .viewport { position: relative; overflow: hidden; border-top: 1px solid var(--border); background: #fff; }
-  main[data-mode="mobile"] .viewport { background: var(--bg); display: flex; justify-content: center; }
+  main[data-mode="mobile"] .viewport { background: var(--bg); }
   .viewport iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
-  main[data-mode="mobile"] .viewport iframe { position: absolute; left: 50%; }
   .empty { padding: 40px 20px; color: var(--muted); }
+  .choice { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--border); }
+  .choice .bar { padding-block: 10px; }
+  .choice output { font-weight: 650; }
+  .choice .copy { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .88rem; cursor: pointer; min-height: 38px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -46,76 +65,153 @@
   <div class="bar">
     <div>
       <h1 id="title">Dema wyglądu</h1>
-      <p class="hint">Porównaj kierunki. Kliknij „Otwórz”, żeby zobaczyć demo w pełnym oknie.</p>
+      <p class="hint">4 kierunki × 3 zestawy kolorów i fontów. Przełączaj zestawy na kartach albo dla wszystkich naraz, a potem wybierz „Wybieram”.</p>
     </div>
-    <div class="toggle" role="group" aria-label="Widok">
-      <button type="button" data-mode="desktop" aria-pressed="true">Komputer</button>
-      <button type="button" data-mode="mobile" aria-pressed="false">Telefon</button>
+    <div class="controls">
+      <div class="group">Zestaw dla wszystkich
+        <div class="toggle" id="global-sets" role="group" aria-label="Zestaw dla wszystkich dem"></div>
+      </div>
+      <div class="toggle" role="group" aria-label="Widok" id="view">
+        <button type="button" data-mode="desktop" aria-pressed="true">Komputer</button>
+        <button type="button" data-mode="mobile" aria-pressed="false">Telefon</button>
+      </div>
     </div>
   </div>
 </header>
+<div class="note"><p id="fidelity"></p></div>
 <main id="grid" data-mode="desktop"></main>
+<div class="choice">
+  <div class="bar">
+    <div>Twój wybór: <output id="pick-out" aria-live="polite">jeszcze nic</output></div>
+    <div class="actions"><button class="copy" id="copy" type="button" hidden>Skopiuj odpowiedź</button><span class="hint" id="copy-state" role="status"></span></div>
+  </div>
+</div>
 <script>
-  // Fill this array: one object per demo file in the same folder.
+  /*@DATA@*/
   const SITE = 'Nazwa strony';
+  const FIDELITY = 'concept'; // 'preview' = istniejąca strona, dema są podglądem kierunku; 'concept' = nowa strona
   const DEMOS = [
-    { file: 'demo-1-przyklad.html', name: '1 · Nazwa kierunku', idea: 'Jedno zdanie: idea i nastrój.', palette: ['#f3efe8', '#23262a', '#b4532a'], fonts: 'Archivo + IBM Plex Sans' },
+    { file: 'demo-1-przyklad.html', n: 1, name: '1 · Nazwa kierunku', role: 'Najlepsze dopasowanie', idea: 'Jedno zdanie: idea i nastrój.', motion: 'spokojny, miękki', signature: 'suwak przed/po',
+      sets: [
+        { id: 'a', name: 'Zestaw A', palette: ['#f3efe8', '#23262a', '#a8481f', '#23262a'], fonts: 'Archivo + IBM Plex Sans' },
+        { id: 'b', name: 'Zestaw B', palette: ['#eef0f1', '#14202b', '#1d4e89', '#f2a900'], fonts: 'Barlow Condensed + Barlow' },
+        { id: 'c', name: 'Zestaw C', palette: ['#f2f0ea', '#141414', '#141414', '#ffd23f'], fonts: 'Oswald + Work Sans' }
+      ] },
   ];
+  /*@END@*/
 
   const VIEW = { desktop: { w: 1440, h: 900 }, mobile: { w: 390, h: 844 } };
   const grid = document.getElementById('grid');
+  const state = { set: {}, picked: null, global: null };
   document.getElementById('title').textContent = `Dema wyglądu — ${SITE}`;
   document.title = `Dema wyglądu — ${SITE}`;
+  document.getElementById('fidelity').textContent = FIDELITY === 'preview'
+    ? 'To są podglądy kierunku na Twojej istniejącej stronie, a nie ostateczne projekty. Pokazują styl, kolory, fonty i nastrój na Twoich treściach. Po wyborze przebuduję wszystkie podstrony i stany tak, żeby wszystko, co już działa, nadal działało.'
+    : 'To są dema koncepcji na przykładowych treściach: pokazują kierunek, a nie gotową stronę. Po wyborze powstanie pełny system wyglądu i strona.';
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const urlFor = (d, set, embed) => `${d.file}?set=${set}${embed ? '&embed=1' : ''}`;
+  const setOf = (d) => d.sets.find((s) => s.id === state.set[d.file]) || d.sets[0];
+
+  function post(d, set) {
+    const fr = grid.querySelector(`iframe[data-file="${CSS.escape(d.file)}"]`);
+    if (fr && fr.contentWindow) fr.contentWindow.postMessage({ type: 'demo-set', set }, '*');
+  }
+  function paintCard(d) {
+    const card = grid.querySelector(`[data-card="${CSS.escape(d.file)}"]`); if (!card) return;
+    const s = setOf(d);
+    card.querySelectorAll('.sets button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === s.id)));
+    const sw = card.querySelector('.swatches'); sw.textContent = '';
+    for (const c of s.palette || []) { const x = el('span'); x.style.background = c; x.title = c; sw.append(x); }
+    card.querySelector('.fonts').textContent = s.fonts || '';
+    card.querySelector('.open').href = urlFor(d, s.id, false);
+    card.dataset.picked = String(state.picked && state.picked.file === d.file);
+  }
+  function setDemo(d, id) { state.set[d.file] = id; paintCard(d); post(d, id); }
+
+  function renderPick() {
+    const out = document.getElementById('pick-out'); const copy = document.getElementById('copy');
+    if (!state.picked) { out.textContent = 'jeszcze nic'; copy.hidden = true; return; }
+    const d = DEMOS.find((x) => x.file === state.picked.file); const s = setOf(d);
+    out.textContent = `Demo ${d.n} (${d.name.replace(/^\d+ · /, '')}) · zestaw ${s.id.toUpperCase()} — ${s.name}`;
+    copy.hidden = false;
+  }
+  function pickText() {
+    const d = DEMOS.find((x) => x.file === state.picked.file); const s = setOf(d);
+    return `Wybieram demo ${d.n} (${d.name.replace(/^\d+ · /, '')}), zestaw ${s.id.toUpperCase()} (${s.name}).`;
+  }
 
   function render() {
-    grid.innerHTML = '';
-    if (!DEMOS.length) { grid.innerHTML = '<p class="empty">Brak dem — uzupełnij tablicę DEMOS.</p>'; return; }
+    grid.textContent = '';
+    if (!DEMOS.length) { grid.append(el('p', 'empty', 'Brak dem — uzupełnij tablicę DEMOS albo uruchom: node scripts/demo-kit.mjs gallery <katalog>')); return; }
     for (const d of DEMOS) {
-      const card = document.createElement('article');
-      card.className = 'card';
-      const meta = document.createElement('div');
-      meta.className = 'meta';
-      const h = document.createElement('h2'); h.textContent = d.name;
-      const p = document.createElement('p'); p.textContent = d.idea || '';
-      const row = document.createElement('div'); row.className = 'row';
-      const sw = document.createElement('span'); sw.className = 'swatches';
-      for (const c of d.palette || []) { const s = document.createElement('span'); s.style.background = c; s.title = c; sw.append(s); }
-      const f = document.createElement('span'); f.textContent = d.fonts || '';
-      const a = document.createElement('a'); a.className = 'open'; a.href = d.file; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Otwórz ↗';
-      row.append(sw, f, a);
-      meta.append(h, p, row);
-      const vp = document.createElement('div'); vp.className = 'viewport';
-      const fr = document.createElement('iframe'); fr.src = d.file; fr.title = d.name; fr.loading = 'lazy';
-      vp.append(fr);
-      card.append(meta, vp);
-      grid.append(card);
+      state.set[d.file] = state.set[d.file] || (d.sets[0] && d.sets[0].id) || 'a';
+      const card = el('article', 'card'); card.dataset.card = d.file;
+      const meta = el('div', 'meta');
+      meta.append(el('div', 'role', d.role || ''), el('h2', '', d.name), el('p', '', d.idea || ''));
+      const facts = el('div', 'facts');
+      const b1 = el('b', '', 'Ruch: '); const b2 = el('b', '', ' · Signature moment: ');
+      facts.append(b1, document.createTextNode(d.motion || '—'), b2, document.createTextNode(d.signature || '—'));
+      meta.append(facts);
+      const sets = el('div', 'sets'); sets.setAttribute('role', 'group'); sets.setAttribute('aria-label', `Zestawy dla demo ${d.n}`);
+      for (const s of d.sets) {
+        const b = el('button'); b.type = 'button'; b.dataset.set = s.id; b.append(el('b', '', s.id.toUpperCase()), document.createTextNode(s.name));
+        b.addEventListener('click', () => setDemo(d, s.id));
+        sets.append(b);
+      }
+      meta.append(sets);
+      const row = el('div', 'row'); const sw = el('span', 'swatches'); const f = el('span', 'fonts');
+      const actions = el('span', 'actions');
+      const a = el('a', 'open', 'Otwórz ↗'); a.target = '_blank'; a.rel = 'noopener';
+      const pick = el('button', 'pick', 'Wybieram'); pick.type = 'button';
+      pick.addEventListener('click', () => { state.picked = { file: d.file }; DEMOS.forEach(paintCard); renderPick(); });
+      actions.append(a, pick); row.append(sw, f, actions); meta.append(row);
+      const vp = el('div', 'viewport'); const fr = document.createElement('iframe');
+      fr.src = urlFor(d, state.set[d.file], true); fr.title = d.name; fr.loading = 'lazy'; fr.dataset.file = d.file;
+      fr.addEventListener('load', () => post(d, state.set[d.file]));
+      vp.append(fr); card.append(meta, vp); grid.append(card); paintCard(d);
     }
-    fit();
+    fit(); renderPick();
   }
 
   function fit() {
-    const mode = grid.dataset.mode;
-    const { w, h } = VIEW[mode];
+    const mode = grid.dataset.mode; const { w, h } = VIEW[mode];
     for (const vp of grid.querySelectorAll('.viewport')) {
-      const fr = vp.querySelector('iframe');
-      const avail = vp.clientWidth;
+      const fr = vp.querySelector('iframe'); const avail = vp.clientWidth;
       const scale = mode === 'mobile' ? Math.min(1, (avail - 24) / w, 0.8) : avail / w;
-      fr.style.width = w + 'px';
-      fr.style.height = h + 'px';
+      fr.style.width = w + 'px'; fr.style.height = h + 'px';
       fr.style.transform = mode === 'mobile' ? `translateX(-50%) scale(${scale})` : `scale(${scale})`;
       fr.style.transformOrigin = mode === 'mobile' ? '50% 0' : '0 0';
-      if (mode === 'mobile') fr.style.left = '50%'; else fr.style.left = '0';
+      fr.style.left = mode === 'mobile' ? '50%' : '0';
       vp.style.height = Math.round(h * scale) + 'px';
     }
   }
 
-  for (const b of document.querySelectorAll('.toggle button')) {
+  // global set toggle (only ids that every demo has)
+  const common = ['a', 'b', 'c'].filter((id) => DEMOS.every((d) => d.sets.some((s) => s.id === id)));
+  const gs = document.getElementById('global-sets');
+  for (const id of common) {
+    const b = el('button', '', id.toUpperCase()); b.type = 'button'; b.dataset.set = id; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      state.global = id; gs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      DEMOS.forEach((d) => setDemo(d, id)); renderPick();
+    });
+    gs.append(b);
+  }
+  for (const b of document.querySelectorAll('#view button')) {
     b.addEventListener('click', () => {
       grid.dataset.mode = b.dataset.mode;
-      for (const x of document.querySelectorAll('.toggle button')) x.setAttribute('aria-pressed', String(x === b));
+      for (const x of document.querySelectorAll('#view button')) x.setAttribute('aria-pressed', String(x === b));
       requestAnimationFrame(fit);
     });
   }
+  document.getElementById('copy').addEventListener('click', async () => {
+    const t = pickText(); const st = document.getElementById('copy-state');
+    try { await navigator.clipboard.writeText(t); st.textContent = 'Skopiowano. Wklej to w czacie.'; }
+    catch { st.textContent = t; }
+  });
+  // changing a set on a card after picking keeps the pick in sync
+  new MutationObserver(renderPick).observe(grid, { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] });
   new ResizeObserver(() => fit()).observe(grid);
   render();
 </script>

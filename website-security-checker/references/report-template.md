@@ -67,6 +67,31 @@ Najważniejsze wnioski: <…>
 ## 6. Front oczami atakującego
 <wyniki z frontend-attack-surface: co dało się zrobić w przeglądarce, co serwer zablokował>
 
+## 6b. Weryfikacja logiki sklepu i strony (laboratorium logiki)
+### Arkusz niezmienników
+| # | Niezmiennik | Wynik | Problem # | Jak sprawdzono |
+|---|---|---|---|---|
+| M1 | Cena z bazy, nie z żądania | OK / Trafienie / N/D | | `logic-probe` + ręcznie |
+| M2 | Ilość: liczba całkowita w granicach | | | |
+| M3 | Suma pozycji liczona na serwerze w groszach | | | |
+| M4 | Suma zamówienia ≥ 0 i ≥ minimum bramki | | | |
+| M5 | Rabat ≤ podstawa, procent 0–100, zasady łączenia | | | |
+| M6 | Kody jednorazowe zużywane atomowo | | | |
+| M7–M17 | wysyłka, VAT, waluta, kwota płatności = suma w chwili płatności, status „opłacone” tylko z webhooka, magazyn ≥ 0, zwroty ≤ zapłacone, uprawnienia, plan/rola/limity, własność obiektów, cena widoczna = pobrana | | | |
+
+### Przypadki uruchomione
+| Rodzina | Opis | Liczba przypadków | Trafienia | Nie testowano (powód) |
+|---|---|---|---|---|
+| C | koszyk | | | |
+| D | rabaty, kupony, karty, punkty | | | |
+| P | zamówienie i płatność | | | |
+| S | magazyn | | | |
+| A | konta, plany, limity, triale | | | |
+| O | cykl życia zamówienia i zwroty | | | |
+| T | czas, lokalizacja, zaokrąglenia | | | |
+
+Dla każdego trafienia: naruszony niezmiennik, żądanie bazowe i zmodyfikowane (dane zamaskowane), efekt w pieniądzach jednym zdaniem („zamówienie na 3 szt. za 0,00 zł”), poprawka, test regresyjny.
+
 ## 7. Scenariusze ataków
 | # | Scenariusz | Atakujący | Wynik | Problem # |
 |---|---|---|---|---|
@@ -129,7 +154,7 @@ Najważniejsze wnioski: <…>
 
 ## 13. Załączniki
 - A. Pełny katalog połączeń z wynikiem dla każdego wiersza
-- B. Wynik passive-scan
+- B. Wynik passive-scan i `logic-probe` (pliki JSON z `scripts/audit/`)
 - C. Mapa tras z map-routes (trasy bez wywołań, wywołania bez tras)
 - D. Wyniki endpoint-matrix
 - E. Wersje komponentów i wyniki audytu zależności

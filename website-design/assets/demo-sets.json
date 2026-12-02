@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "note": "Library of 8 style families x 3 colour+font sets. Used by scripts/demo-kit.mjs (build, css, check). Every set passes the contrast gate (node scripts/demo-kit.mjs check). Hex values are starting points: with a fixed brand, replace the brand roles in set A and derive B and C around it (references/demo-sets.md).",
+  "families": {
+    "editorial": {
+      "name": "Redakcyjny",
+      "mood": "spokojna pewność, jak dobrze zrobiony magazyn albo apteka z duszą",
+      "fits": ["kosmetyki", "wellness", "butikowe hotele", "wnętrza", "treści i media", "piekarnie premium"],
+      "avoid": ["tanie sklepy z rabatami", "usługi pilne"],
+      "sets": [
+        {
+          "id": "a", "name": "Papier i terakota", "idea": "ciepły papier, ciemna terakota, oliwkowy dodatek",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Fraunces", "kind": "serif", "wght": "400;600", "ital": true },
+            "body": { "family": "Source Sans 3", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f4efe6", "surface": "#fbf8f2", "surface2": "#ebe4d7",
+            "text": "#1e1c19", "muted": "#5b554c", "border": "#d6cdbd",
+            "primary": "#8a4a2f", "primaryHover": "#703a23", "primaryContrast": "#fffaf4",
+            "accent": "#5f6b4a", "accentContrast": "#ffffff",
+            "dark": "#26211c", "onDark": "#f4efe6", "mutedOnDark": "#bcb2a3",
+            "link": "#8a4a2f", "focus": "#1f5fae",
+            "success": "#2f6b3f", "warning": "#8a5300", "error": "#a3261c"
+          }
+        },
+        {
+          "id": "b", "name": "Atrament i len", "idea": "len, atramentowy błękit, miedziany akcent",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Newsreader", "kind": "serif", "wght": "400;600", "ital": true },
+            "body": { "family": "Manrope", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f1ede4", "surface": "#faf7f1", "surface2": "#e6e0d3",
+            "text": "#17202a", "muted": "#4f555e", "border": "#d3ccbc",
+            "primary": "#234a6b", "primaryHover": "#1a3a55", "primaryContrast": "#ffffff",
+            "accent": "#b5532c", "accentContrast": "#ffffff",
+            "dark": "#17202a", "onDark": "#f1ede4", "mutedOnDark": "#aab3bd",
+            "link": "#234a6b", "focus": "#b5532c",
+            "success": "#2f6b3f", "warning": "#8a5300", "error": "#a3261c"
+          }
+        },
+        {
+          "id": "c", "name": "Śliwka i puder", "idea": "pudrowy róż, głęboka śliwka, butelkowa zieleń",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Instrument Serif", "kind": "serif", "wght": "400", "ital": true },
+            "body": { "family": "Instrument Sans", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f6ece6", "surface": "#fdf6f1", "surface2": "#ecdcd2",
+            "text": "#2a1820", "muted": "#66505a", "border": "#dcc8bc",
+            "primary": "#6b2c43", "primaryHover": "#55223a", "primaryContrast": "#ffffff",
+            "accent": "#1f3d36", "accentContrast": "#f6ece6",
+            "dark": "#2a1820", "onDark": "#f6ece6", "mutedOnDark": "#c9b0b8",
+            "link": "#6b2c43", "focus": "#1f3d36",
+            "success": "#2f6b3f", "warning": "#8a5300", "error": "#a3261c"
+          }
+        }
+      ]
+    },
+
+    "swiss": {
+      "name": "Szwajcarski",
+      "mood": "klarowny, racjonalny, precyzyjny; siatka, liczby, mocne linie",
+      "fits": ["B2B", "SaaS", "architektura", "inżynieria", "doradztwo", "finanse"],
+      "avoid": ["lokalne jedzenie", "dzieci", "rękodzieło"],
+      "sets": [
+        {
+          "id": "a", "name": "Biel i czerwień sygnałowa", "idea": "czysta biel, czerń, jedna czerwień sygnałowa",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Inter Tight", "kind": "sans", "wght": "500;700" },
+            "body": { "family": "Inter", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#ffffff", "surface": "#f4f4f2", "surface2": "#e9e9e6",
+            "text": "#111111", "muted": "#5a5a58", "border": "#d4d4d0",
+            "primary": "#d4231a", "primaryHover": "#b01c14", "primaryContrast": "#ffffff",
+            "accent": "#111111", "accentContrast": "#ffffff",
+            "dark": "#111111", "onDark": "#ffffff", "mutedOnDark": "#b5b5b2",
+            "link": "#c4200f", "focus": "#1f4bd8",
+            "success": "#1f6f45", "warning": "#8a5300", "error": "#b3261e"
+          }
+        },
+        {
+          "id": "b", "name": "Kobalt i limonka", "idea": "chłodny papier, kobalt, limonkowy zakreślacz",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Instrument Sans", "kind": "sans", "wght": "500;700" },
+            "body": { "family": "Public Sans", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#fafaf7", "surface": "#f0f0ea", "surface2": "#e6e6de",
+            "text": "#0e1116", "muted": "#565b63", "border": "#d6d6cd",
+            "primary": "#1f4bd8", "primaryHover": "#1639a8", "primaryContrast": "#ffffff",
+            "accent": "#e3fb4c", "accentContrast": "#0e1116",
+            "dark": "#0e1116", "onDark": "#fafaf7", "mutedOnDark": "#a9b0ba",
+            "link": "#1f4bd8", "focus": "#d4231a",
+            "success": "#1f6f45", "warning": "#8a5300", "error": "#b3261e"
+          }
+        },
+        {
+          "id": "c", "name": "Grafit i pomarańcz", "idea": "ciepła szarość, czarne przyciski, pomarańczowy akcent",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Schibsted Grotesk", "kind": "sans", "wght": "500;700" },
+            "body": { "family": "Hanken Grotesk", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f3f1ec", "surface": "#fbfaf7", "surface2": "#e6e3dc",
+            "text": "#161513", "muted": "#5c5952", "border": "#d3cfc5",
+            "primary": "#161513", "primaryHover": "#3a3833", "primaryContrast": "#f3f1ec",
+            "accent": "#ff6a2b", "accentContrast": "#161513",
+            "dark": "#161513", "onDark": "#f3f1ec", "mutedOnDark": "#b2afa5",
+            "link": "#b83c0d", "focus": "#1f4bd8",
+            "success": "#1f6f45", "warning": "#8a5300", "error": "#b3261e"
+          }
+        }
+      ]
+    },
+
+    "industrial": {
+      "name": "Warsztatowy",
+      "mood": "mocny, uczciwy, konkretny jak dobrze utrzymany bus firmowy",
+      "fits": ["usługi lokalne", "budowlanka", "motoryzacja", "logistyka", "remonty", "czyszczenie"],
+      "avoid": ["luksusowa uroda", "fine dining"],
+      "sets": [
+        {
+          "id": "a", "name": "Cegła i grafit", "idea": "kamienny krem, grafit, ceglasty akcent",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Archivo", "kind": "sans", "wght": "700;800" },
+            "body": { "family": "IBM Plex Sans", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f3efe8", "surface": "#fbf9f5", "surface2": "#e7e1d6",
+            "text": "#23262a", "muted": "#55524b", "border": "#cfc8bb",
+            "primary": "#a8481f", "primaryHover": "#8c3a16", "primaryContrast": "#ffffff",
+            "accent": "#23262a", "accentContrast": "#f3efe8",
+            "dark": "#23262a", "onDark": "#f3efe8", "mutedOnDark": "#b3aea4",
+            "link": "#9a4422", "focus": "#1f5fae",
+            "success": "#2a6e46", "warning": "#8a5300", "error": "#a3261c"
+          }
+        },
+        {
+          "id": "b", "name": "Stal i bursztyn", "idea": "chłodna stal, głęboki błękit, ostrzegawczy bursztyn",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Barlow Condensed", "kind": "sans", "wght": "600;700" },
+            "body": { "family": "Barlow", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#eef0f1", "surface": "#f9fafa", "surface2": "#dfe3e6",
+            "text": "#14202b", "muted": "#4d5b68", "border": "#c3cbd2",
+            "primary": "#1d4e89", "primaryHover": "#153b69", "primaryContrast": "#ffffff",
+            "accent": "#f2a900", "accentContrast": "#14202b",
+            "dark": "#14202b", "onDark": "#eef0f1", "mutedOnDark": "#a9b6c2",
+            "link": "#1d4e89", "focus": "#b35c00",
+            "success": "#2a6e46", "warning": "#8a5300", "error": "#a3261c"
+          }
+        },
+        {
+          "id": "c", "name": "Żółty znak", "idea": "papier, czerń, żółty jak znak drogowy",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Oswald", "kind": "sans", "wght": "500;700" },
+            "body": { "family": "Work Sans", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f2f0ea", "surface": "#fbfaf6", "surface2": "#e4e1d8",
+            "text": "#141414", "muted": "#55534d", "border": "#c8c4b8",
+            "primary": "#141414", "primaryHover": "#2f2e2a", "primaryContrast": "#ffd23f",
+            "accent": "#ffd23f", "accentContrast": "#141414",
+            "dark": "#141414", "onDark": "#f2f0ea", "mutedOnDark": "#b2afa5",
+            "link": "#7a5c00", "focus": "#1f5fae",
+            "success": "#2a6e46", "warning": "#8a5300", "error": "#a3261c"
+          }
+        }
+      ]
+    },
+
+    "warm": {
+      "name": "Ciepły, ludzki",
+      "mood": "ręcznie robiony, przyjazny, lokalny; zdjęcia prowadzą, kształty są miękkie",
+      "fits": ["piekarnie", "kawiarnie", "palarnie", "rękodzieło", "lokalne jedzenie", "browary", "fryzjerzy i barberzy"],
+      "avoid": ["korporacyjne B2B", "medycyna"],
+      "sets": [
+        {
+          "id": "a", "name": "Chleb i musztarda", "idea": "kremowy papier, palona czekolada, musztardowy akcent",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "DM Serif Display", "kind": "serif", "wght": "400", "ital": true },
+            "body": { "family": "DM Sans", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#fbf5ea", "surface": "#fffaf1", "surface2": "#f1e6d3",
+            "text": "#2b1d14", "muted": "#66554a", "border": "#e0d2b8",
+            "primary": "#7a3e2b", "primaryHover": "#62311f", "primaryContrast": "#ffffff",
+            "accent": "#e0a03a", "accentContrast": "#2b1d14",
+            "dark": "#2b1d14", "onDark": "#fbf5ea", "mutedOnDark": "#cdbba5",
+            "link": "#7a3e2b", "focus": "#1f5fae",
+            "success": "#2f6b3f", "warning": "#8a5300", "error": "#a3261c"
+          }
+        },
+        {
+          "id": "b", "name": "Szałwia i brzoskwinia", "idea": "szałwiowa zieleń, brzoskwiniowy akcent, jasny len",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Fraunces", "kind": "serif", "wght": "500;700" },
+            "body": { "family": "Nunito Sans", "kind": "sans", "wght": "400;700" }
+          },
+          "colors": {
+            "bg": "#f4f1e6", "surface": "#fbf9f1", "surface2": "#e8e4d3",
+            "text": "#26301f", "muted": "#566049", "border": "#d5d0ba",
+            "primary": "#3f5f3a", "primaryHover": "#2f4a2b", "primaryContrast": "#ffffff",
+            "accent": "#ee9a6c", "accentContrast": "#26301f",
+            "dark": "#26301f", "onDark": "#f4f1e6", "mutedOnDark": "#bcc4ad",
+            "link": "#3f5f3a", "focus": "#a64a1a",
+            "success": "#2f6b3f", "warning": "#8a5300", "error": "#a3261c"
+          }
+        },
+        {
+          "id": "c", "name": "Retro: butelka i pomarańcz", "idea": "pergamin, butelkowa zieleń, pieczony pomarańcz",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Young Serif", "kind": "serif", "wght": "400" },
+            "body": { "family": "Rubik", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f1e4cc", "surface": "#f8eedb", "surface2": "#e6d5b6",
+            "text": "#2e2a26", "muted": "#5a5249", "border": "#d3bf9a",
+            "primary": "#1f5d50", "primaryHover": "#174a40", "primaryContrast": "#ffffff",
+            "accent": "#c24714", "accentContrast": "#ffffff",
+            "dark": "#2e2a26", "onDark": "#f1e4cc", "mutedOnDark": "#cbbd9e",
+            "link": "#1f5d50", "focus": "#1f5fae",
+            "success": "#2f6b3f", "warning": "#8a5300", "error": "#a3261c"
+          }
+        }
+      ]
+    },
+
+    "bold": {
+      "name": "Odważny, graficzny",
+      "mood": "głośny, pewny siebie, zapamiętywalny; pola koloru, wielki napis, grube obrysy",
+      "fits": ["napoje", "streetwear", "wydarzenia", "marki dla młodych", "start-upy konsumenckie", "kluby"],
+      "avoid": ["medycyna", "prawo", "finanse osobiste"],
+      "sets": [
+        {
+          "id": "a", "name": "Pomarańcz i atrament", "idea": "ciepły papier, atramentowa czerń, pomarańcz jak plama farby",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Bricolage Grotesque", "kind": "sans", "wght": "700;800" },
+            "body": { "family": "DM Sans", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#fff2e0", "surface": "#ffffff", "surface2": "#ffe2bd",
+            "text": "#1a1a1a", "muted": "#584c40", "border": "#1a1a1a",
+            "primary": "#1a1a1a", "primaryHover": "#3a3a3a", "primaryContrast": "#fff2e0",
+            "accent": "#ff5a1f", "accentContrast": "#1a1a1a",
+            "dark": "#1a1a1a", "onDark": "#fff2e0", "mutedOnDark": "#d1bfa6",
+            "link": "#b83c0d", "focus": "#1f4bd8",
+            "success": "#1f6f45", "warning": "#8a5300", "error": "#b3261e"
+          }
+        },
+        {
+          "id": "b", "name": "Kobalt i róż", "idea": "ciepły piasek, intensywny kobalt, różowy plaster",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Unbounded", "kind": "sans", "wght": "600;800" },
+            "body": { "family": "Manrope", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f4efe4", "surface": "#ffffff", "surface2": "#e8e0cf",
+            "text": "#101426", "muted": "#4f536a", "border": "#101426",
+            "primary": "#2438ff", "primaryHover": "#1a2bd1", "primaryContrast": "#ffffff",
+            "accent": "#ff9ec4", "accentContrast": "#101426",
+            "dark": "#101426", "onDark": "#f4efe4", "mutedOnDark": "#b7bad0",
+            "link": "#2438ff", "focus": "#d4231a",
+            "success": "#1f6f45", "warning": "#8a5300", "error": "#b3261e"
+          }
+        },
+        {
+          "id": "c", "name": "Limonka i czerń", "idea": "chłodny papier, czerń, limonka jak zakreślacz",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Archivo Black", "kind": "sans", "wght": "400" },
+            "body": { "family": "Albert Sans", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f3f2ec", "surface": "#ffffff", "surface2": "#e6e5db",
+            "text": "#101010", "muted": "#55554d", "border": "#101010",
+            "primary": "#101010", "primaryHover": "#2c2c2c", "primaryContrast": "#d4ff3a",
+            "accent": "#d4ff3a", "accentContrast": "#101010",
+            "dark": "#101010", "onDark": "#f3f2ec", "mutedOnDark": "#b0b0a6",
+            "link": "#3f5a00", "focus": "#1f4bd8",
+            "success": "#1f6f45", "warning": "#8a5300", "error": "#b3261e"
+          }
+        }
+      ]
+    },
+
+    "tech": {
+      "name": "Ciemny, produktowy",
+      "mood": "precyzyjny, technologiczny, produkt jest bohaterem; ciemne tło z powściągliwym akcentem",
+      "fits": ["SaaS", "narzędzia dla deweloperów", "krypto i trading", "boty", "gry", "agencje i portfolia"],
+      "avoid": ["lokalne usługi", "kliniki", "wszystko, gdzie zaufanie i prostota sprzedają"],
+      "sets": [
+        {
+          "id": "a", "name": "Grafit i limonka", "idea": "grafitowa czerń, jeden limonkowy akcent, niebieski dla linków",
+          "scheme": "dark",
+          "fonts": {
+            "heading": { "family": "Space Grotesk", "kind": "sans", "wght": "500;700" },
+            "body": { "family": "Inter", "kind": "sans", "wght": "400;600" },
+            "mono": { "family": "JetBrains Mono", "kind": "mono", "wght": "400;500" }
+          },
+          "colors": {
+            "bg": "#111214", "surface": "#17191c", "surface2": "#1f2226",
+            "text": "#ecebe8", "muted": "#a3a29d", "border": "#2c2f34",
+            "primary": "#c6f432", "primaryHover": "#d6ff5a", "primaryContrast": "#111214",
+            "accent": "#7aa2ff", "accentContrast": "#0a0b0c",
+            "dark": "#0a0b0c", "onDark": "#ecebe8", "mutedOnDark": "#a3a29d",
+            "link": "#9db8ff", "focus": "#c6f432",
+            "success": "#5fd08a", "warning": "#f0b44c", "error": "#ff7b72"
+          }
+        },
+        {
+          "id": "b", "name": "Granat i błękit", "idea": "granatowa noc, jasny błękit, bursztynowe ostrzeżenia",
+          "scheme": "dark",
+          "fonts": {
+            "heading": { "family": "Geist", "kind": "sans", "wght": "500;700" },
+            "body": { "family": "Geist", "kind": "sans", "wght": "400;600" },
+            "mono": { "family": "Geist Mono", "kind": "mono", "wght": "400;500" }
+          },
+          "colors": {
+            "bg": "#0b1220", "surface": "#111b2e", "surface2": "#172540",
+            "text": "#e8edf5", "muted": "#98a9c1", "border": "#263550",
+            "primary": "#5aa2ff", "primaryHover": "#7ab6ff", "primaryContrast": "#07101e",
+            "accent": "#ffb86b", "accentContrast": "#07101e",
+            "dark": "#060b14", "onDark": "#e8edf5", "mutedOnDark": "#98a9c1",
+            "link": "#7ab6ff", "focus": "#ffb86b",
+            "success": "#5fd08a", "warning": "#f0b44c", "error": "#ff7b72"
+          }
+        },
+        {
+          "id": "c", "name": "Czerń i bursztyn", "idea": "ciepła czerń, bursztyn, miętowy akcent danych",
+          "scheme": "dark",
+          "fonts": {
+            "heading": { "family": "Sora", "kind": "sans", "wght": "500;700" },
+            "body": { "family": "Hanken Grotesk", "kind": "sans", "wght": "400;600" },
+            "mono": { "family": "IBM Plex Mono", "kind": "mono", "wght": "400;500" }
+          },
+          "colors": {
+            "bg": "#0e0d0b", "surface": "#161411", "surface2": "#1f1c17",
+            "text": "#efe9de", "muted": "#a59d8e", "border": "#2f2b24",
+            "primary": "#f0a93a", "primaryHover": "#f7bd5e", "primaryContrast": "#14110c",
+            "accent": "#6bd0b5", "accentContrast": "#0e0d0b",
+            "dark": "#080705", "onDark": "#efe9de", "mutedOnDark": "#a59d8e",
+            "link": "#f0b45a", "focus": "#6bd0b5",
+            "success": "#5fd08a", "warning": "#f0b44c", "error": "#ff7b72"
+          }
+        }
+      ]
+    },
+
+    "luxe": {
+      "name": "Luksusowy minimal",
+      "mood": "cichy luksus, przestrzeń, precyzja; mało elementów na ekran, duże zdjęcia",
+      "fits": ["biżuteria", "moda premium", "nieruchomości premium", "śluby", "fine dining", "galerie"],
+      "avoid": ["dyskonty", "pilne usługi", "ciasne katalogi"],
+      "sets": [
+        {
+          "id": "a", "name": "Kość słoniowa i złoto", "idea": "kość słoniowa, czerń, przygaszone złoto",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Cormorant Garamond", "kind": "serif", "wght": "400;500", "ital": true },
+            "body": { "family": "Manrope", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f2ede4", "surface": "#faf6ee", "surface2": "#e8e1d3",
+            "text": "#111111", "muted": "#5b574f", "border": "#d4cbb9",
+            "primary": "#111111", "primaryHover": "#2b2b2b", "primaryContrast": "#f2ede4",
+            "accent": "#7d5d25", "accentContrast": "#f2ede4",
+            "dark": "#111111", "onDark": "#f2ede4", "mutedOnDark": "#b3ab9b",
+            "link": "#7d5d25", "focus": "#1f5fae",
+            "success": "#2f6b3f", "warning": "#8a5300", "error": "#a3261c"
+          }
+        },
+        {
+          "id": "b", "name": "Czerń i szampan", "idea": "głęboka czerń, kość słoniowa, szampańskie złoto",
+          "scheme": "dark",
+          "fonts": {
+            "heading": { "family": "Bodoni Moda", "kind": "serif", "wght": "400;500", "ital": true },
+            "body": { "family": "Jost", "kind": "sans", "wght": "400;500" }
+          },
+          "colors": {
+            "bg": "#0e0e0e", "surface": "#151515", "surface2": "#1d1d1d",
+            "text": "#f2ede4", "muted": "#a8a296", "border": "#2c2a26",
+            "primary": "#f2ede4", "primaryHover": "#ffffff", "primaryContrast": "#0e0e0e",
+            "accent": "#b08d57", "accentContrast": "#0e0e0e",
+            "dark": "#050505", "onDark": "#f2ede4", "mutedOnDark": "#a8a296",
+            "link": "#c9a96c", "focus": "#c9a96c",
+            "success": "#5fd08a", "warning": "#f0b44c", "error": "#ff7b72"
+          }
+        },
+        {
+          "id": "c", "name": "Zieleń i écru", "idea": "écru, głęboka butelkowa zieleń, mosiądz",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Playfair Display", "kind": "serif", "wght": "400;500", "ital": true },
+            "body": { "family": "Red Hat Display", "kind": "sans", "wght": "400;500" }
+          },
+          "colors": {
+            "bg": "#efeadd", "surface": "#f8f4ea", "surface2": "#e2dccb",
+            "text": "#12201a", "muted": "#4f5b53", "border": "#d0c9b4",
+            "primary": "#123a2e", "primaryHover": "#0c2a21", "primaryContrast": "#efeadd",
+            "accent": "#7b5f2c", "accentContrast": "#efeadd",
+            "dark": "#0f2a21", "onDark": "#efeadd", "mutedOnDark": "#aebdb3",
+            "link": "#123a2e", "focus": "#7b5f2c",
+            "success": "#2f6b3f", "warning": "#8a5300", "error": "#a3261c"
+          }
+        }
+      ]
+    },
+
+    "calm": {
+      "name": "Czysty, uspokajający",
+      "mood": "godny zaufania, spokojny, jasny; duże cele dotyku, rezerwacja zawsze pod ręką",
+      "fits": ["kliniki", "stomatolodzy", "fizjoterapia", "psychologowie", "edukacja", "urzędy", "przyjazne fintechy"],
+      "avoid": ["marki młodzieżowe", "streetwear", "rozrywka nocna"],
+      "sets": [
+        {
+          "id": "a", "name": "Morski turkus", "idea": "biel, turkus, ciepły żółty przycisk pomocniczy",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Plus Jakarta Sans", "kind": "sans", "wght": "600;700" },
+            "body": { "family": "Source Sans 3", "kind": "sans", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#ffffff", "surface": "#f2f7f7", "surface2": "#e3eeee",
+            "text": "#14232b", "muted": "#4a5c65", "border": "#d3e0e0",
+            "primary": "#0f6e6e", "primaryHover": "#0b5757", "primaryContrast": "#ffffff",
+            "accent": "#e9a23b", "accentContrast": "#14232b",
+            "dark": "#0f2b33", "onDark": "#f2f7f7", "mutedOnDark": "#a9c3c8",
+            "link": "#0b5f5f", "focus": "#1f5fae",
+            "success": "#1f6f45", "warning": "#8a5300", "error": "#b3261e"
+          }
+        },
+        {
+          "id": "b", "name": "Błękit i mięta", "idea": "chłodna biel, błękit szpitalny, miętowy akcent",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Onest", "kind": "sans", "wght": "600;700" },
+            "body": { "family": "Onest", "kind": "sans", "wght": "400;500" }
+          },
+          "colors": {
+            "bg": "#f7fafc", "surface": "#ffffff", "surface2": "#e9f0f6",
+            "text": "#10243a", "muted": "#4a5c70", "border": "#d4e0ea",
+            "primary": "#1a56a0", "primaryHover": "#134180", "primaryContrast": "#ffffff",
+            "accent": "#35b58b", "accentContrast": "#10243a",
+            "dark": "#10243a", "onDark": "#f7fafc", "mutedOnDark": "#a9bccf",
+            "link": "#1a56a0", "focus": "#b35c00",
+            "success": "#1f6f45", "warning": "#8a5300", "error": "#b3261e"
+          }
+        },
+        {
+          "id": "c", "name": "Szałwia i piasek", "idea": "piaskowe tło, szałwiowa zieleń, miodowy akcent",
+          "scheme": "light",
+          "fonts": {
+            "heading": { "family": "Figtree", "kind": "sans", "wght": "600;700" },
+            "body": { "family": "Literata", "kind": "serif", "wght": "400;600" }
+          },
+          "colors": {
+            "bg": "#f6f5ef", "surface": "#fdfcf8", "surface2": "#e9e7db",
+            "text": "#1d2a24", "muted": "#52605a", "border": "#d9d6c6",
+            "primary": "#2f6b4f", "primaryHover": "#245640", "primaryContrast": "#ffffff",
+            "accent": "#d68a4a", "accentContrast": "#1d2a24",
+            "dark": "#1d2a24", "onDark": "#f6f5ef", "mutedOnDark": "#b0bdb5",
+            "link": "#2f6b4f", "focus": "#1f5fae",
+            "success": "#1f6f45", "warning": "#8a5300", "error": "#b3261e"
+          }
+        }
+      ]
+    }
+  },
+
+  "roles": {
+    "note": "Four demo roles. Pick the family for each role from the table in references/style-playbooks.md section 'Choosing the four'.",
+    "list": [
+      { "id": "brand", "name": "Bliski obecnej marce", "rule": "keeps the logo colours and feel, fixes hierarchy and consistency; set A uses the brand colours exactly" },
+      { "id": "fit", "name": "Najlepsze dopasowanie do branży", "rule": "the family that site-type-design.md and the leaders point to" },
+      { "id": "bold", "name": "Odważniejszy", "rule": "a confident, memorable take that still fits the audience" },
+      { "id": "contrast", "name": "Kontrast", "rule": "the opposite on at least three axes (light vs dark, serif vs grotesque, airy vs dense)" }
+    ]
+  }
+}

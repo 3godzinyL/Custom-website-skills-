@@ -155,6 +155,16 @@ are proposals; verify Polish support (Google Fonts → Language: Polish) and tes
 - **Motion:** playful but quick; no gimmicks that hurt reading.
 - **Use for:** barbers, vintage shops, coffee, craft beer, diners.
 
+## Directions → families used by the demo kit
+
+The demo kit (`scripts/demo-kit.mjs`) implements eight families, each with three colour+font sets
+(`demo-sets.md`) and an execution guide (`style-playbooks.md`). Directions above map to them:
+1 Editorial Calm → `editorial` · 2 Swiss Precision → `swiss` · 3 Industrial Trade → `industrial` ·
+4 Warm Craft and 11 Retro-Modern → `warm` · 5 Premium Tech (dark) and 10 Dark Studio → `tech` ·
+6 Bold Brand → `bold` · 7 Luxury Minimal → `luxe` · 9 Clinical Clear → `calm` · 8 Nature / Organic →
+`warm` set B or `editorial` with a green set. Use the sections above for ideas and checked palettes; use the
+playbooks to execute.
+
 ## 12. Choosing and mixing
 - Choose from the business concept and audience, not from personal taste.
 - Mix carefully: one base direction + one borrowed element (e.g. Industrial Trade with

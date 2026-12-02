@@ -5,6 +5,9 @@ content, functions, SEO and analytics keep working.
 
 ## 1. Inventory (before touching anything)
 
+Start with `existing-site-intake.md`: access level, stack, platform limits and the "must not break" contract,
+written into `EXISTING-SITE-MAP.md`. The list below is the styling-specific part.
+
 - Pages and templates (list URLs/files), shared partials (header, footer, layouts).
 - Components and their states; JS behaviours tied to classes/ids (menus, sliders, forms,
   analytics selectors, tests) — record selectors that must not break.
@@ -74,6 +77,29 @@ Build a mapping table and apply it systematically:
 - Performance: fonts subset/preloaded, no layout shift from new fonts or images.
 - Anti-slop scan and rubric score (`critique.md`) — the score should improve in every
   criterion that was weak.
+
+## 5b. Parity checklist: nothing that worked may stop working
+
+Run it on a branch or copy before the owner sees the result, and again after any fix. Every line comes from
+`EXISTING-SITE-MAP.md`; a line without a result is not done.
+
+| Area | Check | Result |
+|---|---|---|
+| URLs | every old URL still resolves (200 or a deliberate redirect); canonical, hreflang, sitemap unchanged | |
+| Navigation | desktop menu, mobile menu (open, close, Escape, focus return), breadcrumbs, language switch | |
+| Forms | each form submits end to end, field names unchanged, errors and success states styled and readable, spam protection and consent still work | |
+| Commerce | cart, checkout, coupons, payment iframes and redirects, order e-mails, account pages | |
+| Scripts | sliders, modals, accordions, filters, search, maps, chat, booking widgets | |
+| Tracking | analytics events and conversion pixels fire; consent banner behaves as before | |
+| SEO | titles, descriptions, heading order, schema.org, Open Graph, alt texts; no content removed | |
+| Content | legal pages, company data, prices, all copy present (nothing lost to a layout change) | |
+| Accessibility | skip link, focus order, visible focus, labels, contrast, keyboard, reduced motion | |
+| Performance | page weight, LCP element, font loading, no layout shift versus the baseline | |
+| Third-party skins | widgets themed or framed so they do not clash | |
+| Errors | 404, 500, empty search, empty cart, offline/slow states | |
+
+If something cannot be preserved (a platform limit, an old plugin), record it in the hand-off with the reason and an
+alternative; never drop it silently.
 
 ## 6. Handoff
 

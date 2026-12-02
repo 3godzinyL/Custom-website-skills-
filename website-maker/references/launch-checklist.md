@@ -51,3 +51,20 @@ Zrobione / Nie dotyczy / Do zrobienia.
 - [ ] Week 1: watch forms, orders, errors, Search Console coverage.
 - [ ] Month 1: growth audit with website-strategist on real data; ask first customers
       for reviews.
+
+## Shops and web apps: extra launch items
+
+- Live payment keys set only after the sandbox wiring test is green; one real low-value order placed
+  with the owner's consent and refunded; webhook endpoints registered for live mode and returning 2xx.
+- Legal at checkout verified (total price, order button, regulamin, withdrawal information and path,
+  Omnibus price display, GPSR data); company data on invoices; accounting integration and KSeF status
+  confirmed with the accountant.
+- Shipping: carrier contracts and API credentials live, labels tested, returns address and procedure
+  published; delivery times in product pages match reality.
+- Feeds (Merchant Center, Ceneo, marketplaces) validated; GA4 e-commerce events and consent mode checked
+  on the live domain; payment-provider referral exclusions set.
+- Staff accounts with 2FA, backups and a tested restore, monitoring and alerts for failed webhooks,
+  failed payments and stock anomalies; an incident contact.
+- Web apps: production build without debug flags, ports or source maps; secrets rotated if they were ever
+  in a client; migrations rehearsed with rollback; status page and support channel; the invariant tests
+  green in CI; `app-security-checker` report with no open Critical/High.

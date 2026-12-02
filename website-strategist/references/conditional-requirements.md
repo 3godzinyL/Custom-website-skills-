@@ -34,6 +34,16 @@ confirms texts with a lawyer or a reputable generator, and check current rules.
 | runs promotions/contests | contest rules (regulamin konkursu), prize tax info where applicable | legal clarity |
 | has a physical location customers visit | opening hours incl. holidays, directions, parking, accessibility of the place | conversion, inclusivity |
 | is a subscription | clear billing cycle, cancel online as easily as signing up, reminder before renewal | consumer rules, churn trust |
+| sells digital content or downloads | explicit consent to start delivery and acknowledgement of losing the withdrawal right, licence terms, delivery and re-download info | consumer law for digital content |
+| connects site and shop across domains or subdomains | one consent tool and Consent Mode v2 on both, cross-domain analytics, consistent legal pages, cookies shared only on the parent domain where needed | privacy, measurement |
+| sells in other EU countries (B2C) | VAT OSS handling, local consumer-law basics, language and currency, returns across borders | EU VAT and consumer rules |
+| issues B2B invoices | invoices through an accounting system that supports KSeF; NIP validation; correct VAT data on every order | Polish e-invoicing rules (verify the owner's deadline) |
+| uses online withdrawal/returns | a visible, easy withdrawal path; status of the EU withdrawal-function requirement checked (EU rule from 19 Jun 2026; Polish implementation status to verify) | consumer law, trust |
+| is a health, legal, financial or insurance site (YMYL) | named professionals with credentials/registration numbers, disclaimers, sourcing, sector advertising rules checked, complaint path | trust and sector regulation |
+| offers crypto, trading, signals or bots | risk warning, no guaranteed returns, legal entity and licence status, jurisdiction exclusions, fees, custody and security info, performance shown with method (live vs backtest) | MiCA, investment-advice and advertising rules; fraud prevention |
+| is a marketplace or directory | how items are ranked and listed, who the seller is, fees, dispute and moderation process, affiliate/sponsored disclosure | EU platform and consumer rules |
+| is a public-sector or public-funded site | accessibility statement and WCAG conformance, public-information pages, privacy info | digital accessibility law |
+| is a club, association or membership | statute/rules, fees and benefits, how to join, member data protection, minors' rules, photo-consent policy | RODO, association rules |
 
 Audit tip: list the triggered rules first, then mark each **Jest / Częściowo / Brak**.
 Missing triggered rules go to the top of the "Brakuje" section of the report.

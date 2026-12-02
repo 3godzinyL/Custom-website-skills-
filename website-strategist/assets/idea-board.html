@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablica pomysłów</title>
+<style>
+  /* Idea board page. Fill the BOARD object below (between the DATA markers) and open the file; no server needed.
+     The chat message stays the primary place for the board; this page is the designed, clickable view of it. */
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --text: #1d1f22; --muted: #50555c; --border: #d9d4c9; --accent: #1d1f22; --on-accent: #f6f4ef;
+    --yes: #1f6f45; --maybe: #8a5300; --no: #a3261c; --star: #8a5300; --focus: #1a5fb4; --radius: 12px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17181a; --surface: #202225; --text: #ecebe8; --muted: #aaa8a3; --border: #34363a; --accent: #ecebe8; --on-accent: #17181a;
+      --yes: #5fd08a; --maybe: #f0b44c; --no: #ff7b72; --star: #f0b44c; --focus: #7aa2ff; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding-bottom: 11rem; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  header.top { padding: 28px 0 12px; }
+  h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem); line-height: 1.15; margin: 0 0 6px; letter-spacing: -.01em; }
+  h2 { font-size: 1.15rem; margin: 34px 0 10px; letter-spacing: -.005em; }
+  .sub { color: var(--muted); margin: 0; }
+  .mode { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 14px; font-size: .92rem; color: var(--muted); }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; background: var(--surface); }
+  .seg button { border: 0; background: transparent; color: var(--text); font: inherit; font-size: .9rem; padding: 6px 14px; border-radius: 999px; cursor: pointer; min-height: 34px; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .idea { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+  .idea[data-d="yes"] { border-color: var(--yes); box-shadow: inset 0 0 0 1px var(--yes); }
+  .idea[data-d="no"] { border-color: var(--no); opacity: .72; }
+  .idea[data-d="maybe"] { border-color: var(--maybe); }
+  .idea h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
+  .num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .star { color: var(--star); font-weight: 700; margin-left: 6px; }
+  .seen { font-size: .88rem; }
+  .seen b, .why b { font-weight: 600; }
+  .why { font-size: .9rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: .78rem; color: var(--muted); }
+  .tags span { border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; }
+  .decide { display: inline-flex; gap: 6px; margin-top: 2px; }
+  .decide button { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: .86rem; cursor: pointer; min-height: 36px; }
+  .decide button[aria-pressed="true"][data-v="yes"] { background: var(--yes); border-color: var(--yes); color: #fff; }
+  .decide button[aria-pressed="true"][data-v="maybe"] { background: var(--maybe); border-color: var(--maybe); color: #fff; }
+  .decide button[aria-pressed="true"][data-v="no"] { background: var(--no); border-color: var(--no); color: #fff; }
+  .dirs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .dir { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 6px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .dir[aria-pressed="true"] { border-color: var(--accent); }
+  .dir h3 { margin: 0; font-size: 1.05rem; }
+  .dir p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .dir b { color: var(--text); font-weight: 600; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--border); }
+  .bar .wrap { display: grid; gap: 8px; padding-block: 10px; }
+  .bar textarea { width: 100%; min-height: 3.6rem; resize: vertical; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: .92rem; background: var(--bg); color: var(--text); }
+  .bar .row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; font-size: .88rem; color: var(--muted); }
+  .copy { border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 7px 16px; font: inherit; font-weight: 600; cursor: pointer; min-height: 38px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 id="title">Tablica pomysłów</h1>
+    <p class="sub" id="sub"></p>
+    <div class="mode">Tryb decyzji
+      <div class="seg" id="mode" role="group" aria-label="Tryb decyzji">
+        <button type="button" data-m="ai" aria-pressed="true">AI wybiera (★)</button>
+        <button type="button" data-m="owner" aria-pressed="false">Wybieram sam</button>
+      </div>
+      <span id="mode-hint"></span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-radar"><h2 id="h-radar">Radar kategorii — w skrócie</h2><div class="panel"><ul class="plain" id="radar"></ul></div></section>
+  <section id="sec-product" aria-labelledby="h-product"><h2 id="h-product">O produkcie</h2><div class="panel"><ul class="plain" id="product"></ul></div></section>
+  <section aria-labelledby="h-std"><h2 id="h-std">W pakiecie (standard kategorii)</h2><div class="panel"><ul class="plain" id="standard"></ul></div></section>
+  <section aria-labelledby="h-ideas"><h2 id="h-ideas">Pomysły funkcji i treści</h2><div class="grid" id="ideas"></div></section>
+  <section aria-labelledby="h-design"><h2 id="h-design">Pomysły wyglądu i ruchu</h2><div class="grid" id="design"></div></section>
+  <section aria-labelledby="h-dirs"><h2 id="h-dirs">Kierunki</h2><div class="dirs" id="dirs"></div></section>
+  <section id="sec-q" aria-labelledby="h-q"><h2 id="h-q">Jeszcze kilka pytań</h2><div class="panel"><ul class="plain" id="questions"></ul></div></section>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <textarea id="reply" readonly aria-label="Twoja odpowiedź do wklejenia w czacie"></textarea>
+    <div class="row"><span id="count"></span><span><span id="copy-state" role="status"></span> <button class="copy" id="copy" type="button">Skopiuj odpowiedź</button></span></div>
+  </div>
+</div>
+
+<script>
+  /*@DATA@*/
+  const BOARD = {
+    site: 'Nazwa strony', date: 'RRRR-MM-DD', mode: 'ai',
+    radar: ['Teza strony…', 'Liderzy: …', 'Największa luka: …'],
+    product: [],
+    standard: ['Element standardu kategorii 1', 'Element 2'],
+    ideas: [
+      { id: 1, title: 'Kalkulator ceny według metrażu', seen: 'Wise (zasada), 4 z 7 liderów', why: 'klienci pytają o cenę zanim zadzwonią', type: 'Wyróżnik', option: 2, effort: 'M', impact: 'wysoki', ai: true },
+      { id: 2, title: 'Galeria przed/po ze zdjęciami z realizacji', seen: '6 z 7 liderów', why: 'dowód wizualny', type: 'Standard', option: 1, effort: 'S', impact: 'wysoki', ai: true },
+    ],
+    designIdeas: [
+      { id: 'D1', title: 'Hero z suwakiem przed/po', seen: '5 z 7 firm lokalnych', effect: 'dowód w 3 sekundy', family: 'industrial', cost: 'S', ai: true },
+    ],
+    directions: [
+      { id: 'A', name: 'Najszybszy i najprostszy', promise: 'Wycena w 2 godziny', wins: 'u zapracowanych właścicieli domów', loses: 'u szukających najtańszej oferty', look: 'rodzina industrial, suwak przed/po', risk: 'trzeba dotrzymać terminów', ai: true },
+    ],
+    questions: ['Czy macie własne zdjęcia z realizacji?'],
+  };
+  /*@END@*/
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const KEY = 'idea-board:' + BOARD.site + ':' + BOARD.date;
+  const state = { mode: BOARD.mode === 'owner' ? 'owner' : 'ai', d: {}, dir: null };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') { state.mode = s.mode === 'owner' ? 'owner' : 'ai'; state.d = s.d || {}; state.dir = s.dir || null; } } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+
+  $('title').textContent = `Tablica pomysłów — ${BOARD.site}`;
+  document.title = `Tablica pomysłów — ${BOARD.site}`;
+  $('sub').textContent = `Stan na ${BOARD.date}. Każdy pomysł pokazuje, skąd pochodzi. Gwiazdka ★ oznacza wybór AI.`;
+  const fill = (id, arr) => { const ul = $(id); ul.textContent = ''; for (const t of arr || []) ul.append(el('li', '', t)); return (arr || []).length; };
+  fill('radar', BOARD.radar); fill('standard', BOARD.standard);
+  $('sec-product').hidden = !fill('product', BOARD.product);
+  $('sec-q').hidden = !fill('questions', BOARD.questions);
+
+  // default decisions: AI mode pre-selects the AI's picks; owner mode starts empty
+  function defaults() {
+    const d = {};
+    for (const i of [...(BOARD.ideas || []), ...(BOARD.designIdeas || [])]) d[i.id] = state.mode === 'ai' ? (i.ai ? 'yes' : 'maybe') : null;
+    return d;
+  }
+  function applyMode(m, keep) {
+    state.mode = m;
+    if (!keep) { state.d = defaults(); const a = (BOARD.directions || []).find((x) => x.ai); state.dir = m === 'ai' && a ? a.id : null; }
+    for (const b of $('mode').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.m === m));
+    $('mode-hint').textContent = m === 'ai' ? 'Przyjmę wybór AI, jeśli niczego nie zmienisz.' : 'Zaznacz TAK / MOŻE / NIE przy każdym pomyśle; brak decyzji = wybór AI.';
+    render(); save();
+  }
+
+  function card(i, kind) {
+    const c = el('article', 'idea'); c.dataset.d = state.d[i.id] || '';
+    const h = el('h3'); h.append(el('span', 'num', String(i.id)), document.createTextNode(i.title)); if (i.ai) h.append(el('span', 'star', '★'));
+    c.append(h);
+    const seen = el('div', 'seen'); seen.append(el('b', '', 'Widziane na: '), document.createTextNode(i.seen || 'pomysł własny')); c.append(seen);
+    const why = el('div', 'why'); why.append(el('b', '', kind === 'design' ? 'Efekt: ' : 'Dla odbiorcy, bo '), document.createTextNode(kind === 'design' ? (i.effect || '') : (i.why || ''))); c.append(why);
+    const tags = el('div', 'tags');
+    const t = kind === 'design' ? [i.family && `rodzina: ${i.family}`, i.cost && `koszt ${i.cost}`] : [i.type, i.option && `opcja ${i.option}`, i.effort && `nakład ${i.effort}`, i.impact && `wpływ ${i.impact}`];
+    for (const x of t.filter(Boolean)) tags.append(el('span', '', x)); c.append(tags);
+    const dec = el('div', 'decide'); dec.setAttribute('role', 'group'); dec.setAttribute('aria-label', `Decyzja dla pomysłu ${i.id}`);
+    for (const [v, label] of [['yes', 'TAK'], ['maybe', 'MOŻE'], ['no', 'NIE']]) {
+      const b = el('button', '', label); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', String(state.d[i.id] === v));
+      b.addEventListener('click', () => { state.d[i.id] = state.d[i.id] === v ? null : v; render(); save(); });
+      dec.append(b);
+    }
+    c.append(dec); return c;
+  }
+  function render() {
+    const ideas = $('ideas'); ideas.textContent = ''; for (const i of BOARD.ideas || []) ideas.append(card(i, 'feature'));
+    const des = $('design'); des.textContent = ''; for (const i of BOARD.designIdeas || []) des.append(card(i, 'design'));
+    $('h-design').parentElement.hidden = !(BOARD.designIdeas || []).length;
+    const dirs = $('dirs'); dirs.textContent = '';
+    for (const d of BOARD.directions || []) {
+      const b = el('button', 'dir'); b.type = 'button'; b.setAttribute('aria-pressed', String(state.dir === d.id));
+      const h = el('h3', '', `Kierunek ${d.id} — ${d.name}`); if (d.ai) h.append(el('span', 'star', '★')); b.append(h);
+      b.append(el('p', '', `„${d.promise}”`));
+      for (const [k, v] of [['Wygrywa u', d.wins], ['Traci u', d.loses], ['Wygląd', d.look], ['Ryzyko', d.risk]]) { if (!v) continue; const p = el('p'); p.append(el('b', '', k + ': '), document.createTextNode(v)); b.append(p); }
+      b.addEventListener('click', () => { state.dir = state.dir === d.id ? null : d.id; render(); save(); });
+      dirs.append(b);
+    }
+    reply();
+  }
+  function reply() {
+    const feat = BOARD.ideas || [], des = BOARD.designIdeas || [];
+    const pick = (list, v) => list.filter((i) => state.d[i.id] === v).map((i) => i.id);
+    const parts = [];
+    const y = pick(feat, 'yes'), m = pick(feat, 'maybe'), n = pick(feat, 'no');
+    if (y.length) parts.push('TAK ' + y.join(', ')); if (m.length) parts.push('MOŻE ' + m.join(', ')); if (n.length) parts.push('NIE ' + n.join(', '));
+    const dy = pick(des, 'yes'), dm = pick(des, 'maybe'), dn = pick(des, 'no');
+    const dparts = []; if (dy.length) dparts.push('TAK ' + dy.join(', ')); if (dm.length) dparts.push('MOŻE ' + dm.join(', ')); if (dn.length) dparts.push('NIE ' + dn.join(', '));
+    if (dparts.length) parts.push('wygląd: ' + dparts.join(' / '));
+    if (state.dir) parts.push('kierunek ' + state.dir);
+    parts.push(state.mode === 'ai' ? 'resztę wybiera AI' : 'tryb: wybieram sam');
+    $('reply').value = parts.join('; ') + '.';
+    const open = [...feat, ...des].filter((i) => !state.d[i.id]).length;
+    $('count').textContent = open ? `Bez decyzji: ${open} (AI przyjmie swój wybór)` : 'Wszystkie pomysły mają decyzję';
+  }
+  for (const b of $('mode').querySelectorAll('button')) b.addEventListener('click', () => applyMode(b.dataset.m, false));
+  $('copy').addEventListener('click', async () => {
+    const t = $('reply').value;
+    try { await navigator.clipboard.writeText(t); $('copy-state').textContent = 'Skopiowano. Wklej w czacie.'; } catch { $('reply').select(); $('copy-state').textContent = 'Zaznaczone: skopiuj ręcznie (Ctrl+C).'; }
+  });
+  if (Object.keys(state.d).length) { applyMode(state.mode, true); } else { applyMode(state.mode, false); }
+</script>
+</body>
+</html>

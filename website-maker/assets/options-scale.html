@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opcje budowy strony — skala 1–4</title>
+<style>
+  /* Options page for website-maker. Fill the DATA object (between the DATA markers) and open the file; no server needed.
+     The chat message keeps the same scale as text; this is the clickable, designed view of it. */
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --text: #1d1f22; --muted: #50555c; --border: #d9d4c9; --accent: #1d1f22; --on-accent: #f6f4ef;
+    --fill: #1f6f45; --fill-soft: #cfe6d9; --star: #8a5300; --focus: #1a5fb4; --radius: 14px; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17181a; --surface: #202225; --text: #ecebe8; --muted: #aaa8a3; --border: #34363a; --accent: #ecebe8; --on-accent: #17181a;
+      --fill: #5fd08a; --fill-soft: #254233; --star: #f0b44c; --focus: #7aa2ff; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding-bottom: 8.5rem; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header.top { padding: 28px 0 8px; }
+  h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem); line-height: 1.15; margin: 0 0 6px; letter-spacing: -.01em; }
+  h2 { font-size: 1.1rem; margin: 30px 0 10px; }
+  .sub { color: var(--muted); margin: 0; max-width: 62ch; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: end; margin-top: 18px; }
+  .opt { position: relative; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 14px 16px 16px; display: grid; gap: 10px; align-content: start; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .opt .n { font: 700 2rem/1 system-ui, sans-serif; color: var(--muted); }
+  .opt h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+  .opt p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .rec { position: absolute; top: -12px; right: 12px; background: var(--star); color: #fff; font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .stairs { height: 70px; display: flex; align-items: flex-end; gap: 3px; }
+  .stairs i { flex: 1; background: var(--fill-soft); border-radius: 3px 3px 0 0; }
+  .stairs i.on { background: var(--fill); }
+  .stairs i:nth-child(1) { height: 25%; } .stairs i:nth-child(2) { height: 50%; } .stairs i:nth-child(3) { height: 75%; } .stairs i:nth-child(4) { height: 100%; }
+  .meter { display: grid; gap: 3px; font-size: .78rem; color: var(--muted); }
+  .meter .bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .meter .bar i { height: 9px; border-radius: 2px; background: var(--border); }
+  .meter .bar i.on { background: var(--fill); }
+  .meter b { color: var(--text); font-weight: 600; }
+  .matrix { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: .92rem; }
+  th, td { padding: 9px 12px; text-align: center; border-bottom: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; }
+  tr:last-child td { border-bottom: 0; }
+  thead th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--fill); vertical-align: middle; }
+  .dot.full { background: var(--fill); }
+  .dot.half { background: linear-gradient(90deg, var(--fill) 50%, transparent 50%); }
+  .dot.none { border-color: var(--border); }
+  .cols { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; font-size: .92rem; }
+  .card h3 { margin: 0 0 6px; font-size: .98rem; }
+  .card ul { margin: 0; padding-left: 1.05rem; display: grid; gap: 3px; }
+  .extras { display: grid; gap: 8px; }
+  .extra { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .extra input { width: 20px; height: 20px; margin-top: 2px; }
+  .extra small { color: var(--muted); display: block; }
+  .star { color: var(--star); font-weight: 700; margin-left: 4px; }
+  .bar2 { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--border); }
+  .bar2 .wrap { padding-block: 10px; display: grid; gap: 8px; }
+  .bar2 textarea { width: 100%; min-height: 3.2rem; resize: vertical; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: .92rem; background: var(--bg); color: var(--text); }
+  .bar2 .row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; font-size: .88rem; color: var(--muted); }
+  .copy, .seg button { border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 7px 16px; font: inherit; font-weight: 600; cursor: pointer; min-height: 38px; }
+  .seg { display: inline-flex; gap: 6px; }
+  .seg button { background: transparent; color: var(--text); border-color: var(--border); font-weight: 500; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  @media (max-width: 860px) { .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .ladder { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 id="title">Cztery opcje budowy strony</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <section aria-labelledby="h-ladder">
+    <h2 id="h-ladder">Skala: od wizytówki do pełnej platformy</h2>
+    <div class="ladder" id="ladder"></div>
+  </section>
+
+  <section aria-labelledby="h-matrix">
+    <h2 id="h-matrix">Co strona robi w każdej opcji</h2>
+    <div class="matrix"><table id="matrix"></table></div>
+    <p class="sub" style="margin-top:8px;font-size:.85rem"><span class="dot full"></span> w pełni &nbsp; <span class="dot half"></span> podstawowo &nbsp; <span class="dot none"></span> brak</p>
+  </section>
+
+  <section aria-labelledby="h-detail">
+    <h2 id="h-detail">Szczegóły wybranej opcji</h2>
+    <div class="cols" id="detail"></div>
+  </section>
+
+  <section id="sec-extras" aria-labelledby="h-extras">
+    <h2 id="h-extras">Propozycje spoza Twojej listy</h2>
+    <div class="extras" id="extras"></div>
+  </section>
+</div>
+
+<div class="bar2">
+  <div class="wrap">
+    <textarea id="reply" readonly aria-label="Twoja odpowiedź do wklejenia w czacie"></textarea>
+    <div class="row">
+      <span class="seg" id="mode" role="group" aria-label="Tryb decyzji"><button type="button" data-m="ai" aria-pressed="true">AI wybiera (★)</button><button type="button" data-m="owner" aria-pressed="false">Wybieram sam</button></span>
+      <span><span id="copy-state" role="status"></span> <button class="copy" id="copy" type="button">Skopiuj odpowiedź</button></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  /*@DATA@*/
+  const DATA = {
+    site: 'Nazwa strony', recommended: 2,
+    // levels per capability: 0 brak, 1 podstawowo, 2 w pełni
+    caps: ['Wygląd i animacje', 'Edycja treści bez kodu', 'Zgłoszenia zapisywane w bazie', 'Płatności i zamówienia', 'Panel administratora i role', 'Integracje i automatyzacje'],
+    options: [
+      { id: 1, name: 'Wizytówka premium', tagline: 'Piękny front, który tłumaczy ofertę i zbiera telefony.', advanced: 1, ready: 1, caps: [2, 0, 1, 0, 0, 0], effort: 'S — kilka dni',
+        forWhom: 'Firmy, które sprzedają przez telefon i polecenia.', includes: ['Hero, oferta z cenami, opinie, galeria, FAQ, kontakt', 'Animacje i jeden zestaw ikon', 'SEO lokalne, responsywność'], tech: 'HTML/CSS + trochę JS albo Astro', needs: 'logo, zdjęcia, teksty, dane kontaktowe', limits: 'brak bazy, logowania i płatności' },
+      { id: 2, name: 'Strona z zapleczem', tagline: 'Zgłoszenia i treści zarządzane z bazy, bez zmian w kodzie.', advanced: 2, ready: 2, caps: [2, 2, 2, 0, 1, 1], effort: 'M — 1–3 tygodnie',
+        forWhom: 'Firmy, które chcą zbierać i obsługiwać zapytania.', includes: ['Wszystko z opcji 1', 'Serwer i baza, formularze z e-mailem', 'Edytowalny cennik, galeria, blog', 'Kalkulator wyceny'], tech: 'Node.js + SQLite/PostgreSQL', needs: 'opcja 1 + decyzje o treściach i e-mailach', limits: 'brak płatności i kont klientów' },
+      { id: 3, name: 'Panel i płatności', tagline: 'Strona przyjmuje pieniądze i prowadzi zamówienia.', advanced: 3, ready: 3, caps: [2, 2, 2, 2, 2, 1], effort: 'L — 3–6 tygodni',
+        forWhom: 'Sklepy, rezerwacje z zadatkiem, usługi sprzedawane online.', includes: ['Wszystko z opcji 2', 'Panel z rolami', 'BLIK, Przelewy24/Stripe, statusy zamówień', 'Faktury, kody rabatowe, e-maile transakcyjne'], tech: 'Opcja 2 + SDK płatności + mailer', needs: 'konta u operatora płatności, dane do faktur', limits: 'integracje i automatyzacje ograniczone' },
+      { id: 4, name: 'Pełna platforma', tagline: 'Wszystko, co ma lider branży, w tym automatyzacje.', advanced: 4, ready: 4, caps: [2, 2, 2, 2, 2, 2], effort: 'XL — 2+ miesiące',
+        forWhom: 'Marki, które chcą skalować sprzedaż i obsługę.', includes: ['Wszystko z opcji 3', 'Wiele języków, wyszukiwarka, rekomendacje', 'Integracje (kurier, księgowość, KSeF, CRM)', 'Monitoring, testy, CI/CD'], tech: 'Opcja 3 + wyszukiwarka, kolejki, monitoring', needs: 'budżet, jasne priorytety, dostęp do systemów', limits: 'najdłuższy czas i najwyższy koszt utrzymania' },
+    ],
+    extras: [
+      { id: 1, title: 'Zdjęcie jako wycena (AI)', why: 'klienci wysyłają zdjęcie i dostają widełki', option: 3, ai: true },
+    ],
+    scaleLabels: { advanced: 'Zaawansowanie', ready: 'Gotowość biznesowa' },
+    readyText: ['ludzie dzwonią', 'zbiera zgłoszenia', 'przyjmuje pieniądze', 'obsługuje klienta od A do Z'],
+  };
+  /*@END@*/
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const state = { mode: 'ai', opt: DATA.recommended, extras: new Set((DATA.extras || []).filter((x) => x.ai).map((x) => x.id)) };
+  $('title').textContent = `Cztery opcje budowy strony — ${DATA.site}`; document.title = `Opcje budowy strony — ${DATA.site}`;
+  $('sub').textContent = 'Każda opcja zawiera wszystko z poprzedniej. Skala pokazuje, jak zaawansowana i jak gotowa do prowadzenia biznesu będzie strona. Gwiazdka ★ to rekomendacja AI.';
+
+  function meter(label, val, text) {
+    const m = el('div', 'meter'); const l = el('div'); l.append(el('b', '', `${label}: ${val}/4`), document.createTextNode(text ? ' — ' + text : '')); m.append(l);
+    const b = el('div', 'bar'); for (let i = 1; i <= 4; i++) b.append(el('i', i <= val ? 'on' : '')); m.append(b); return m;
+  }
+  function renderLadder() {
+    const host = $('ladder'); host.textContent = '';
+    for (const o of DATA.options) {
+      const c = el('button', 'opt'); c.type = 'button'; c.setAttribute('aria-pressed', String(state.opt === o.id));
+      if (o.id === DATA.recommended) c.append(el('span', 'rec', '★ rekomendacja'));
+      const st = el('div', 'stairs'); st.setAttribute('aria-hidden', 'true'); for (let i = 1; i <= 4; i++) st.append(el('i', i <= o.id ? 'on' : ''));
+      c.append(st, el('div', 'n', String(o.id)), el('h3', '', o.name), el('p', '', o.tagline),
+        meter(DATA.scaleLabels.advanced, o.advanced, ''), meter(DATA.scaleLabels.ready, o.ready, DATA.readyText[o.ready - 1] || ''), el('p', '', 'Skala pracy: ' + o.effort));
+      c.addEventListener('click', () => { state.opt = o.id; state.mode = 'owner'; sync(); });
+      host.append(c);
+    }
+  }
+  function renderMatrix() {
+    const t = $('matrix'); t.textContent = '';
+    const head = el('thead'); const hr = el('tr'); hr.append(el('th', '', 'Co robi strona'));
+    for (const o of DATA.options) hr.append(el('th', '', `${o.id} · ${o.name}`)); head.append(hr); t.append(head);
+    const body = el('tbody');
+    DATA.caps.forEach((cap, i) => {
+      const r = el('tr'); r.append(el('td', '', cap));
+      for (const o of DATA.options) { const td = el('td'); const lv = o.caps[i] || 0; const d = el('span', 'dot ' + ['none', 'half', 'full'][lv]); d.setAttribute('role', 'img'); d.setAttribute('aria-label', ['brak', 'podstawowo', 'w pełni'][lv]); td.append(d); r.append(td); }
+      body.append(r);
+    }); t.append(body);
+  }
+  function renderDetail() {
+    const o = DATA.options.find((x) => x.id === state.opt) || DATA.options[0]; const host = $('detail'); host.textContent = '';
+    const add = (title, items) => { const c = el('div', 'card'); c.append(el('h3', '', title)); if (Array.isArray(items)) { const ul = el('ul'); for (const x of items) ul.append(el('li', '', x)); c.append(ul); } else c.append(el('div', '', items)); host.append(c); };
+    add('Dla kogo', o.forWhom); add('Co dostajesz', o.includes); add('Technologia', o.tech); add('Czego potrzebuję od Ciebie', o.needs); add('Ograniczenia', o.limits);
+  }
+  function renderExtras() {
+    const sec = $('sec-extras'); const host = $('extras'); host.textContent = ''; sec.hidden = !(DATA.extras || []).length;
+    for (const x of DATA.extras || []) {
+      const l = el('label', 'extra'); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = state.extras.has(x.id);
+      cb.addEventListener('change', () => { cb.checked ? state.extras.add(x.id) : state.extras.delete(x.id); state.mode = 'owner'; sync(); });
+      const d = el('div'); const s = el('strong', '', `${x.id}. ${x.title}`); if (x.ai) s.append(el('span', 'star', '★')); d.append(s, el('small', '', `${x.why || ''}${x.option ? ' · pasuje do opcji ' + x.option : ''}`));
+      l.append(cb, d); host.append(l);
+    }
+  }
+  function reply() {
+    const ex = [...state.extras].sort((a, b) => a - b);
+    const base = `Wybieram ${state.opt}` + (ex.length ? ` + propozycje ${ex.join(', ')}` : '');
+    $('reply').value = (state.mode === 'ai' ? 'AI wybiera: ' : '') + base + '.';
+    for (const b of $('mode').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.m === state.mode));
+  }
+  function sync() { renderLadder(); renderDetail(); renderExtras(); reply(); }
+  for (const b of $('mode').querySelectorAll('button')) b.addEventListener('click', () => {
+    state.mode = b.dataset.m;
+    if (state.mode === 'ai') { state.opt = DATA.recommended; state.extras = new Set((DATA.extras || []).filter((x) => x.ai).map((x) => x.id)); }
+    sync();
+  });
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('reply').value); $('copy-state').textContent = 'Skopiowano. Wklej w czacie.'; } catch { $('reply').select(); $('copy-state').textContent = 'Zaznaczone: skopiuj ręcznie (Ctrl+C).'; }
+  });
+  renderMatrix(); sync();
+</script>
+</body>
+</html>

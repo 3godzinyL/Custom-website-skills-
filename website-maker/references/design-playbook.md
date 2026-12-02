@@ -278,3 +278,37 @@ Performance and SEO
 
 Honesty
 - [ ] No invented reviews, numbers, logos, awards; placeholders marked and listed.
+
+## 11. Fallback demos (when website-design is not installed)
+
+Without the website-design skill, still give the owner a real choice: **four demos, three colour+font sets each**. Keep each
+demo short (header with a working mobile menu, hero, offer with real prices, a review block, a CTA, a footer, a tiny "System"
+strip with swatches and „Zażółć gęślą jaźń”) and make the four **really different** (typography voice, palette, layout character,
+motion). Roles: close to the brand · best fit for the business · bolder · contrast. Never two demos from the same style.
+
+Minimal mechanism (copy it into each demo):
+
+```html
+<html lang="pl" data-set="a">
+<style>
+  :root[data-set="a"], :root:not([data-set]) { --color-bg:#f4efe6; --color-text:#1e1c19; --color-primary:#8a4a2f; --color-primary-contrast:#fffaf4;
+    --font-heading:"Fraunces",Georgia,serif; --font-body:"Source Sans 3",system-ui,sans-serif; /* …all contract colour roles… */ }
+  :root[data-set="b"] { /* another hue family and another font pair */ }
+  :root[data-set="c"] { /* the boldest alternative */ }
+  body { background:var(--color-bg); color:var(--color-text); font:1.0625rem/1.6 var(--font-body); }
+  h1,h2 { font-family:var(--font-heading); }
+</style>
+<div role="group" aria-label="Zestaw kolorów i fontów">
+  <button data-set="a">A</button><button data-set="b">B</button><button data-set="c">C</button>
+</div>
+<script>
+  document.querySelectorAll('[data-set]').forEach(b => b.tagName === 'BUTTON' &&
+    b.addEventListener('click', () => document.documentElement.dataset.set = b.dataset.set));
+</script>
+```
+
+Rules: one Google Fonts `<link>` covering all three font pairs (Latin Extended); every set passes contrast (text 4.5:1, button
+label on its fill 4.5:1, links 4.5:1; check with a contrast tool); all colours through tokens so switching restyles everything;
+for an existing site label each demo „Podgląd kierunku — to nie jest ostateczny projekt”. Put them in `design-demos/`, add a simple
+`index.html` that shows the four side by side in iframes with a Komputer/Telefon toggle, open it for the user, and ask for
+"demo N, zestaw X" (or "AI wybiera", which takes the best fit for the audience and says why).

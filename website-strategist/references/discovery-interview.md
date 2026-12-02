@@ -44,6 +44,16 @@ typical answers when the user hesitates ("W tej branży zwykle…").
 4. Co jest ważniejsze na start: szybkość wdrożenia czy pełnia funkcji?
 5. Jak zmierzysz sukces za 3 miesiące? (liczba zapytań, sprzedaż, rezerwacje)
 
+## Round 6 — selling online (only if the site sells)
+Ask only what the research and `shop-platforms.md` §9 cannot answer.
+1. Co dokładnie sprzedajesz i w jakiej formie (fizycznie, plik, usługa, abonament, bilet)? Ile pozycji i wariantów?
+2. Gdzie sprzedajesz dziś (Allegro, Instagram, stacjonarnie, telefon) i czy mają tak zostać?
+3. Jak realizujesz zamówienie: kto pakuje, jaka wysyłka (InPost, kurier, odbiór), jaki czas realizacji i zwroty?
+4. Jak wystawiasz faktury i w jakim programie księgowym? Czy księgowa zna wymogi KSeF?
+5. Jakie płatności muszą być (BLIK, przelew, karta, pobranie, raty)? Masz już konto u operatora?
+6. Sprzedajesz za granicę? Jakie kraje, języki, waluty?
+7. Czy chcesz miesięczny abonament za wygodę, czy niezależność i mniejsze koszty stałe kosztem pracy?
+
 ## When to stop
 Stop when every section of the build prompt template can be filled. Remaining unknowns
 become explicit assumptions in the prompt ("ZAŁOŻENIE: …") so the builder AI knows

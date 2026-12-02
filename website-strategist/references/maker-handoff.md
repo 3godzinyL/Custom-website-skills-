@@ -12,9 +12,10 @@ can find them.
 | Skill | Owns | Does not do |
 |---|---|---|
 | **strategist** | the WHAT and WHY: category, keywords, leaders, pulse, category standard, ideas and decisions, direction, page architecture, section specs, content plan | universal basics, code, visual system |
-| **website-maker** | the HOW: universal foundation (legal, contact, SEO basics, speed, accessibility, secure defaults), the four options, build, verification, launch | re-research the category, re-ask decided questions |
-| **website-design** | the LOOK and MOTION: demos, design system, signature moment, redesign | features and content strategy |
-| **website-security-checker** | the PROOF: audit before launch and after big changes | building features |
+| **website-maker** | the HOW: universal foundation (legal, contact, SEO basics, speed, accessibility, secure defaults), the four options on a 1–4 scale, build, verification, launch; changes to an existing site | re-research the category, re-ask decided questions |
+| **website-design** | the LOOK and MOTION: four demos × three colour+font sets, design system, signature moment, redesign (alone, for an existing site) | features and content strategy |
+| **website-security-checker** | the PROOF: audit before launch and after big changes, incl. the logic lab for shops | building features |
+| **app-strategist / app-security-checker** | the same WHAT/WHY and PROOF for applications (accounts, workflows, desktop, mobile) | marketing sites |
 
 So §4.3 below only lists *deviations* from the maker's foundation (e.g. "dwa języki od
 startu", "dostępność ponad AA, bo odbiorcy 60+"), never the whole foundation again.
@@ -22,9 +23,9 @@ startu", "dostępność ponad AA, bo odbiorcy 60+"), never the whole foundation 
 ## How to prepare it
 
 1. Decode the idea and run the radar (`trend-radar.md`).
-2. Run the idea board and the acceptance round (`idea-board.md`); fill the gaps with
-   the discovery interview (`discovery-interview.md`). Every section below must be
-   filled or marked `ZAŁOŻENIE:`.
+2. Run the feature and design harvest (`feature-harvest.md`), then the idea board (`idea-board.md`) in the chosen
+   decision mode (AI wybiera by default, with ★ picks and reasons); fill the gaps with the discovery interview
+   (`discovery-interview.md`). Every section below must be filled or marked `ZAŁOŻENIE:`.
 3. Recommend one maker option (1–4) with a reason, and what could move the project to
    the next option later.
 4. Write section specs for the key pages at the level of the master prompt
@@ -39,11 +40,13 @@ startu", "dostępność ponad AA, bo odbiorcy 60+"), never the whole foundation 
 # SITE-BRIEF — <nazwa strony>
 Przygotowane przez: website-strategist · Data: <RRRR-MM-DD> · Wersja: 2
 Radar: <lekki / głęboki>, <n> źródeł, stan na <RRRR-MM-DD>
+Tryb decyzji: <AI wybiera / właściciel wybiera> · Źródło dalszych zmian: właściciel nadpisuje wybór AI
 
 ## 0. Teza i słowa kluczowe
 - Teza strony (1 zdanie):
 - Kategoria / podkategoria (PL + EN):
 - Typ kategorii → co strona musi zrobić najpierw:
+- Archetyp(y) tematu, flagi YMYL / regulowane:
 - Słowa kluczowe (top 10–20): fraza → intencja → miejsce na stronie
 
 ## 1. Biznes
@@ -63,11 +66,12 @@ Radar: <lekki / głęboki>, <n> źródeł, stan na <RRRR-MM-DD>
 ## 3. Radar kategorii
 ### 3.1 Liderzy (dlaczego na liście)
 ### 3.2 Karty stron konkurencji (obietnica, kolejność sekcji, oferta, dowody, CTA, interakcje, najlepsze / słabe)
-### 3.3 Macierz funkcji (✓ / ✗ / częściowo, % liderów)
+### 3.3 Macierz funkcji (✓ / ✗ / częściowo, % liderów) — także z pokrewnych, zagranicznych i innobranżowych stron (zbiór funkcji, `feature-harvest.md`)
 ### 3.4 Obecna strona klienta (jeśli jest): 5–10 braków i mocnych stron
 
 ## 4. Wymagania
-### 4.1 Standard kategorii (z radaru, ≥ 60–70 % liderów)
+### 4.1 Rejestr „musi być” (standard kategorii z radaru, ≥ 60–70 % liderów + prawo)
+| # | Element | Klasa (MUSI / POWINNO / MOŻE) | Dowód (soczewki) | Pewność | Źródła |
 ### 4.2 Warunkowe (wyzwolone przez funkcje) — z uzasadnieniem
 ### 4.3 Odstępstwa od fundamentu makera (tylko różnice; resztę maker dodaje sam)
 ### 4.4 Życzenia klienta
@@ -77,13 +81,16 @@ Radar: <lekki / głęboki>, <n> źródeł, stan na <RRRR-MM-DD>
 |---|---|---|---|---|---|
 
 ## 6. Decyzje właściciela
+Tryb decyzji: <AI wybiera | właściciel wybiera> — każda decyzja ma **Źródło**: `AI` albo `właściciel` (właściciel nadpisuje AI, nigdy odwrotnie).
 ### 6.1 Zaakceptowane pomysły
-| # | Pomysł | Typ | Opcja | Kryterium akceptacji |
+| # | Pomysł | Widziane na | Typ | Opcja | Kryterium akceptacji | Źródło |
 ### 6.2 Później (do zaproponowania na końcu budowy)
 ### 6.3 Odrzucone — nie proponować ponownie (z powodem, jeśli podany)
 ### 6.4 Wybrany kierunek
-<nazwa, obietnica, co zmienia na stronie>
+<nazwa, obietnica, co zmienia na stronie, wygląd; źródło decyzji>
 ### 6.5 Kierunki rozwoju produktu (jeśli były) i decyzja
+### 6.6 Zaakceptowane pomysły wyglądu i ruchu (nasiona dla dem website-design)
+| # | Pomysł wizualny | Widziane na | Rodzina stylu | Źródło |
 
 ## 7. Mapa strony
 <strony, URL-e, kolejność sekcji na głównej z uzasadnieniem z radaru i kierunku>
@@ -93,15 +100,21 @@ Radar: <lekki / głęboki>, <n> źródeł, stan na <RRRR-MM-DD>
 
 ## 9. Kierunek designu
 - Koncept (2–3 zdania z biznesu i kierunku):
-- Proponowane 2–3 kierunki wizualne (nazwa, nastrój, kolory hex, fonty z polskimi znakami):
+- Proponowane 2–3 kierunki wizualne (nazwa, rodzina stylu z website-design: editorial · swiss · industrial · warm · bold · tech · luxe · calm, nastrój, kolory hex, fonty z polskimi znakami):
+- Zaakceptowane pomysły wyglądu i ruchu z §6.6 oraz ich rodziny (to nasiona czterech dem):
+- Fakty o produkcie, które muszą być widoczne na stronie (jeśli strona sprzedaje):
 - Kandydat na „signature moment” (jedna zapamiętywalna interakcja):
 - Język designu liderów (od czego się odróżnić, co jest konwencją kategorii):
 - Wzorce do nauki (strona → zasada):
 - Zakazy (AI slop):
-- Uwagi: website-design przygotuje dema HTML do wyboru
+- Uwagi: website-design przygotuje cztery dema HTML, każde z trzema zestawami kolorów i fontów, do wyboru (lub „AI wybiera”)
 
 ## 10. Funkcje i integracje
 <formularze, kalkulatory, rezerwacje, płatności, panel, konta, integracje; przepływy i walidacja>
+
+## 10b. Sprzedaż i połączenie ze sklepem (tylko jeśli strona sprzedaje)
+<blok „Decyzja o sprzedaży” z `shop-platforms.md` §10 oraz blok „Połączenie strony ze sklepem” z `shop-connect-site.md` §13: model, platforma i alternatywy, architektura A–G, płatności, dostawa, faktury i KSeF, mapa integracji, zgody i analityka, SEO, prawo przy kasie (z datą i statusem), plan testu okablowania, podział prac, wymagane konta i dokumenty od właściciela>
+- Wskazówka dla website-maker: A/B/C/F = konfiguracja platformy + motyw z design systemu + strona marketingowa i integracje; D = opcja 4; E = opcja 3–4 (`shop-build.md`). Przed startem audyt logiki sklepu (website-security-checker).
 
 ## 11. Treści i materiały
 - Pytania odbiorców → FAQ, poradniki, strony porównań:

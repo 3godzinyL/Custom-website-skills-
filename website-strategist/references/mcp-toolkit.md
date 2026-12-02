@@ -36,6 +36,13 @@ custom connector (remote only). Check with `/mcp`.
 | Search Console data | community MCP servers or exports | queries, CTR, indexing issues | only well-reviewed servers, read-only | the owner exports CSV from Search Console |
 | Owner's Figma or brand files | **Figma MCP** | existing brand system for the blueprint | Figma desktop MCP or remote `https://mcp.figma.com/mcp` | exported images |
 
+## Built-in script (no install)
+
+`node scripts/site-census.mjs <url> [<url> …] --out census.json` — public pages only, ≤ 30 requests per
+site: shop/CMS platform, payments, shipping, consent, chat, reviews, analytics, schema.org types,
+`llms.txt`, AI-crawler rules, sitemap page-type counts and content freshness. Use it before spending
+crawler credits; it answers "what do the leaders run and how much content do they publish".
+
 ## Message template
 
 ```

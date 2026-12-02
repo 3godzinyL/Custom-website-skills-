@@ -69,3 +69,26 @@ Cut scope inside the current slice (fewer fields, simpler UI) before cutting the
 itself, and never leave a flow half-wired in a way that looks finished (a form that
 shows "dziękujemy" but saves nothing is worse than no form). Record every cut in
 `SITE-PLAN.md` under "Świadomie pominięte".
+
+## 6. Existing site: change list and slices
+
+For a site that already exists (Existing-site mode in `SKILL.md`) there is no four-option choice; the plan is a **change list**
+the owner confirms, then slices on top of what exists.
+
+1. **Change list** in `SITE-PLAN.md`:
+
+```markdown
+## Lista zmian (istniejąca strona)
+| # | Zmiana | Rozmiar S/M/L | Dotyka (strony, pliki) | Ryzyko | Potrzebne od właściciela | Status |
+|---|---|---|---|---|---|---|
+```
+2. **Order:** risk-reducing and visible first (a broken form before a new page), independent items in parallel slices, anything
+   touching money, accounts or data later and with the security checker before launch.
+3. **Each slice** keeps the existing stack, naming, folder structure and design system (or tokens); no drive-by refactors; new
+   code follows the conventions found in the intake (`existing-site-intake.md`).
+4. **Definition of done** adds: the "must not break" contract from `EXISTING-SITE-MAP.md` still holds (URLs, IDs and classes used
+   by scripts or analytics, form field names, SEO markup, tracking), a regression pass of two untouched flows, and a note of what
+   changed in the map.
+5. **Work on a branch or a copy**; the owner approves before anything reaches production; deployment steps are theirs unless they
+   ask otherwise.
+6. **Resuming:** `Następny krok` names the change-list item and the file to touch.

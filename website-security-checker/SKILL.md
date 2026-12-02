@@ -1,6 +1,6 @@
 ---
 name: website-security-checker
-description: Deep security and reliability audit of a website, shop or web app the user owns or may test. Maps the site and every connection (all endpoints, APIs, webhooks, sockets, third parties), triages the failures that sink AI-built sites, then tests every connection for auth, access control, data exposure, injection and abuse; the frontend from an attacker's chair, suggested attacks, a full code review (security, logic, bugs), frontend↔backend mismatches, payments, trials, subscriptions, coupons and e-mails proven wired, logical and safe, and the app run in production configuration. Critical findings are reported at once; the long report is written as the audit goes, so nothing is lost if the session stops. Suggests MCP servers (Playwright, Semgrep, Supabase, Stripe…) to save tokens. Use it whenever the user asks to check, audit, test, scan or harden a site — also in Polish ("sprawdź bezpieczeństwo strony", "audyt bezpieczeństwa", "przetestuj sklep", "znajdź błędy w kodzie", "pentest mojej strony").
+description: Deep security and reliability audit of a website, shop or web app the user owns or may test. Maps the site and every connection, triages the classic failures of AI-built sites, tests every endpoint for auth, access control, data exposure and injection, and runs a logic lab that tries to cheat the shop like a customer would (negative or fractional quantities, edited prices, 150 % or stacked coupons, cart changed after payment started, parallel redemption, trial tampering) with a probe script. Also the frontend from an attacker's chair, a code review (security, logic, bugs), frontend↔backend mismatches, payments, and trials proven wired, logical and safe, and production configuration. Critical findings are reported at once; the long report is written as the audit goes. Use it whenever the user asks to check, audit, test or harden a site, also in Polish ("sprawdź bezpieczeństwo strony", "przetestuj sklep", "czy da się oszukać sklep", "znajdź błędy w kodzie"). For apps and APIs use app-security-checker.
 ---
 
 # Website Security Checker
@@ -11,11 +11,15 @@ way a determined attacker and a careful QA engineer would — together. The meth
 1. **Map everything first** — the site, every connection, every feature.
 2. **Triage the usual killers** — 20 failures that sink quickly built sites, in minutes.
 3. **Test every item on the map** — not a sample, not "the important ones".
-4. **Read the code** for security, logic and plain bugs.
-5. **Cross-check** frontend against backend, the code against the live site, and
+4. **Try to cheat the shop** — the logic lab: `-10` of a product, a 150 % coupon, an
+   edited price, a cart changed after payment started, one code redeemed ten times at
+   once. Not "can they get in" but "can a customer talk the shop into a result it never
+   meant to give".
+5. **Read the code** for security, logic and plain bugs.
+6. **Cross-check** frontend against backend, the code against the live site, and
    development settings against production settings.
-6. **Prove the money paths** — payments, trials, subscriptions, discounts.
-7. **Write a long, honest report** — every finding, every coverage gap.
+7. **Prove the money paths** — payments, trials, subscriptions, discounts.
+8. **Write a long, honest report** — every finding, every coverage gap.
 
 The inventory is what makes the audit complete: a checklist run blindly misses the
 custom quote calculator, the forgotten `/api/admin/export`, the Supabase table with RLS
@@ -74,6 +78,7 @@ first time. Use gender-neutral phrasing toward the user.
 | Only code | white-box: route map, code review, run locally with isolated state for dynamic tests |
 | URL + code | both, plus verify the deployed version matches the code (endpoints, headers, versions) |
 | AI-built app (Lovable, Bolt, v0, Cursor, Claude, Replit…) | triage T1–T8 first, test the BaaS rules directly with the public key, assume client-only checks until proven otherwise |
+| Shop, checkout, booking, subscriptions or any feature that handles money | Phase 3b (logic lab) is mandatory: write the invariant sheet, run `logic-probe.mjs` on every money-bearing endpoint, test sequence and race cases on staging |
 | Huge app (hundreds of endpoints) | full catalogue by script, group by resource, run the safe matrix on **all** of them, deep manual tests on state-changing and high-risk ones; coverage table shows every endpoint |
 | SPA / mobile app backend | the API is the real surface — test it directly, not only through the UI |
 | WordPress / WooCommerce / PrestaShop | platform checks + plugin/theme inventory with versions + custom code |
@@ -149,13 +154,43 @@ source maps and hydration payloads, inject XSS through every input and rendering
 submit forms before JavaScript loads. The question for each: *does the server still
 enforce the rule?*
 
+## Phase 3b — Logic lab: can the site or the shop be cheated?
+
+The frontend phase asks whether the server still enforces what the UI shows. This phase
+asks the sharper question: **can a customer produce a result the business never meant to
+give** — a total of 0 zł, a negative line that offsets a positive one, a coupon above
+100 %, a price edited in the cart, a cart changed after payment started, a single-use
+code used ten times, a free trial every week, access kept after a refund.
+
+Procedure in `references/logic-lab.md`:
+1. **Write the invariant sheet** (M1–M17: price from the database, integer quantity within
+   bounds, total ≥ 0, discount ≤ base, atomic codes, amount charged = order total at the
+   moment of payment, paid only by verified webhook, stock ≥ 0, refund ≤ paid…) plus the
+   invariants specific to this business. Each row of the sheet gets a result.
+2. **Run the value zoo** (negative, zero, fractional, overflow, `"1abc"`, `NaN`, arrays,
+   objects, Unicode digits) through every number, id, code and flag; **inject** money and
+   permission fields the UI never sends (`price`, `total`, `discount`, `isAdmin`,
+   `paid`, `plan`…), also as duplicate JSON keys. Automate with
+   `node scripts/logic-probe.mjs` (one config per endpoint; it is a lead generator with a
+   total-based oracle, so confirm every flag by hand). `--demo` self-tests it.
+3. **Attack the sequence**: pay-then-modify, skip steps, replay, two tabs, status jumps,
+   refund above paid, shipping and VAT changed after calculation; **attack time**:
+   parallel redemption, last-item purchase, hoarding (staging only).
+4. **Tamper in the browser the way a customer would** (section 11 of the reference):
+   delete `min`/`disabled`, edit `localStorage` carts, replay edited requests, read
+   the *response* total instead of trusting the screen.
+5. **Record families C, D, P, S, A, O, T** with the number of cases run, the findings
+   with invariant IDs, and what was not tested and why. State-changing tests: local or
+   staging with sandbox payments only.
+
 ## Phase 4 — Suggested attacks
 
 Build a short threat model (`references/attack-scenarios.md`): who would attack this
 site (bot, spammer, bargain hunter, competitor, fraudster, malicious customer, compromised
 editor or third-party script) and what they want. Propose the concrete attack scenarios
 that fit *this* site, then execute each safely and record the result. Include the
-standard catalogue in `references/checks.md` for every feature that exists.
+standard catalogue in `references/checks.md` for every feature that exists, and the
+family tables of `references/logic-lab.md` for every feature that handles money.
 
 ## Phase 5 — Code security review
 
@@ -222,8 +257,8 @@ Use provider sandboxes (Stripe test cards and test clocks, P24/PayU/Tpay sandbox
 Use `references/report-template.md`. This is the deliverable, so make it complete and
 long: owner summary, triage table, scope and method, inventory, full connection
 catalogue with per-endpoint results, frontend and attack-scenario results, code findings
-(security, logic, bugs), front↔back mismatches, flow verification, production-config
-results, every finding with evidence, impact, reproduction, fix code and retest step,
+(security, logic, bugs), the logic lab (invariant sheet, cases per family), front↔back
+mismatches, flow verification, production-config results, every finding with evidence, impact, reproduction, fix code and retest step,
 coverage matrix, fix plan, retest plan, appendices. Don't compress it into highlights;
 if it is very large, split into `RAPORT-…md` + `ZALACZNIKI-…md`. In the chat, give the
 owner summary, the full findings table and the top findings in detail, plus the file
@@ -242,6 +277,8 @@ tests. Never mark something fixed without retesting it.
 - `references/fast-triage.md` — the 20 failures that sink AI-built sites, quick tests.
 - `references/connections.md` — connection catalogue and per-endpoint test matrix.
 - `references/frontend-attack-surface.md` — client-side tampering checklist.
+- `references/logic-lab.md` — invariants M1–M17, the value zoo, attack families C/D/P/S/A/O/T
+  (cart, discounts, checkout, stock, accounts, lifecycle, time), console helper, fix patterns.
 - `references/attack-scenarios.md` — threat model personas and scenario library.
 - `references/checks.md` — full check catalogue by category (OWASP Top 10:2025 mapping),
   incl. production config, framework pitfalls 2025–2026, robustness and abuse.
@@ -257,3 +294,6 @@ tests. Never mark something fixed without retesting it.
   wrappers, mismatch diff, password-form leads, from code.
 - `scripts/endpoint-matrix.mjs` — safe multi-role GET matrix (same-origin only, skips
   state-changing GETs, handles 429).
+- `scripts/logic-probe.mjs` — business-logic probe for one endpoint: value zoo, injected
+  fields, duplicate keys, negative-offset cart lines, content-type switch, parallel race;
+  local/staging only; `--demo` self-test, `--init` config template, `--dry-run`.

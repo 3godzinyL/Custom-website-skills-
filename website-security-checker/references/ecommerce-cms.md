@@ -7,6 +7,10 @@ the server from the database. Content shown on the site (products, prices, pages
 come from a backend/CMS that only authorized people can change, never from data the
 client can manipulate.
 
+> Deep dive: `logic-lab.md` has the full attack families (C cart, D discounts, P payment,
+> S stock, A accounts, O lifecycle, T time), the money invariants M1–M17 and the probe
+> script. This file is the shorter shop checklist; run both for every shop.
+
 ## Contents
 1. Cart and checkout tampering
 2. Discounts, gift cards, loyalty
